@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ theo dõi Mẹ &amp; Bé</title>
+<style>
+:root{
+  --pink:#e85d8a;--pink-l:#fde7ef;--blue:#3b82c4;--blue-l:#e6f0fa;--green:#2f9e6b;--green-l:#e3f5ec;
+  --orange:#e08a1e;--orange-l:#fdf1e0;--red:#d33a3a;--red-l:#fde6e6;--ink:#2b2b33;--mute:#737380;--line:#e7e3ea;--bg:#faf7fb;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+header.top{background:linear-gradient(120deg,#f07aa0,#b98ae6);color:#fff;padding:14px 16px}
+header .title{font-size:20px;font-weight:700}
+header .sub{font-size:13px;opacity:.95;margin-top:2px}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line)}
+nav.tabs button{flex:1 0 auto;border:0;background:none;padding:12px 14px;font-size:14px;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button.active{color:var(--pink);border-bottom-color:var(--pink);font-weight:600}
+main{max-width:980px;margin:0 auto;padding:14px}
+.tab{display:none}.tab.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:17px}
+.card h3{margin:12px 0 6px;font-size:15px}
+.muted{color:var(--mute);font-size:13px}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.quick button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 6px;font-size:14px;cursor:pointer}
+.quick button span{display:block;font-size:24px}
+.quick button:hover{background:var(--pink-l)}
+.stat{border-radius:12px;padding:10px 12px;background:var(--blue-l)}
+.stat b{font-size:22px;display:block}
+.stat.ok{background:var(--green-l)}.stat.warn{background:var(--orange-l)}.stat.bad{background:var(--red-l)}
+.stat small{color:var(--mute)}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d8d3dc;border-radius:9px;font-size:15px;font-family:inherit;background:#fff}
+textarea{min-height:60px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;background:var(--pink);color:#fff;font-weight:600}
+.btn.sec{background:#efeaf2;color:var(--ink)}
+.btn.blue{background:var(--blue)}.btn.green{background:var(--green)}.btn.red{background:var(--red)}
+.btn.sm{padding:5px 9px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f6f2f8;font-weight:600}
+.tbl-wrap{overflow-x:auto}
+.chip{display:inline-block;margin:3px;padding:7px 12px;border-radius:20px;border:1px solid #d8d3dc;background:#fff;cursor:pointer;font-size:14px;user-select:none}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.habit{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-bottom:1px dashed var(--line)}
+.habit input{width:20px;height:20px;margin-top:1px;flex:0 0 auto}
+.habit.done span{color:var(--mute);text-decoration:line-through}
+.habit .tag{font-size:11px;background:var(--pink-l);color:var(--pink);padding:1px 7px;border-radius:9px;margin-left:6px;white-space:nowrap}
+.bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f07aa0,#2f9e6b)}
+.water{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.water span{font-size:24px;cursor:pointer;filter:grayscale(1) opacity(.35)}
+.water span.on{filter:none}
+.mood span{font-size:30px;cursor:pointer;opacity:.35;margin-right:6px}
+.mood span.on{opacity:1}
+.plan{border-left:4px solid var(--pink);background:#fffafc;border-radius:10px;padding:10px 12px;margin:10px 0}
+.plan h3{margin:0 0 6px}
+.plan ul{margin:3px 0 6px;padding-left:20px}
+.plan .lbl{font-weight:600;font-size:13px;margin-top:6px}
+.lbl.g{color:var(--green)}.lbl.r{color:var(--red)}.lbl.b{color:var(--blue)}.lbl.o{color:var(--orange)}
+.alert{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}
+.alert.red{background:var(--red-l);border:1px solid #f3b5b5}
+.alert.orange{background:var(--orange-l);border:1px solid #f1d09f}
+.alert.green{background:var(--green-l);border:1px solid #a9dcc2}
+.alert.blue{background:var(--blue-l);border:1px solid #b5d0ec}
+.stage{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.stage.now{border:2px solid var(--green);background:var(--green-l)}
+.badge{font-size:12px;padding:2px 8px;border-radius:9px;background:#eee;white-space:nowrap}
+.badge.ok{background:var(--green-l);color:var(--green)}.badge.warn{background:var(--orange-l);color:var(--orange)}.badge.bad{background:var(--red-l);color:var(--red)}
+canvas{width:100%;height:260px;display:block}
+.timer{background:var(--green);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:600;cursor:pointer;margin-top:8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal.hidden{display:none}
+.modal .box{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.modal .box .grid{margin:10px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#333;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:30;max-width:90%}
+#toast.show{opacity:1}
+.del{border:0;background:none;color:#bbb;cursor:pointer;font-size:16px}
+.del:hover{color:var(--red)}
+details summary{cursor:pointer;font-weight:600}
+@media print{nav.tabs,.btn,.quick,.del{display:none}.tab{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="title">🌸 Sổ theo dõi Mẹ &amp; Bé</div>
+  <div class="sub" id="hdrSub">Vào tab ⚙️ Cài đặt để nhập thông tin ban đầu</div>
+</header>
+<nav class="tabs">
+  <button data-tab="today" class="active">🏠 Hôm nay</button>
+  <button data-tab="baby">👶 Bé</button>
+  <button data-tab="mom">💗 Mẹ</button>
+  <button data-tab="menu">🍲 Thực đơn</button>
+  <button data-tab="alert">🚨 Khi nào đi viện</button>
+  <button data-tab="settings">⚙️ Cài đặt</button>
+</nav>
+
+<main>
+<!-- ================= HÔM NAY ================= -->
+<section id="tab-today" class="tab active">
+  <div id="setupHint"></div>
+  <div class="card">
+    <h2>👶 Ghi nhanh cho bé</h2>
+    <div class="quick">
+      <button onclick="openLog('bu_me',{side:'Trái'})"><span>🤱</span>Bú mẹ trái</button>
+      <button onclick="openLog('bu_me',{side:'Phải'})"><span>🤱</span>Bú mẹ phải</button>
+      <button onclick="openLog('bu_binh')"><span>🍼</span>Bú bình</button>
+      <button onclick="openLog('ta_uot')"><span>💧</span>Tã ướt</button>
+      <button onclick="openLog('ta_ban')"><span>💩</span>Tã bẩn</button>
+      <button onclick="openLog('ngu')"><span>😴</span>Ngủ</button>
+      <button onclick="openLog('nhiet_do')"><span>🌡️</span>Nhiệt độ</button>
+      <button onclick="openLog('vat_sua')"><span>🥛</span>Mẹ vắt sữa</button>
+    </div>
+    <div id="timerBox"></div>
+  </div>
+  <div class="card">
+    <h2>📊 Hôm nay của bé</h2>
+    <div class="grid g3" id="todayStats"></div>
+    <p class="muted" id="todayHint"></p>
+  </div>
+  <div class="card">
+    <h2>💗 Hôm nay của mẹ</h2>
+    <div id="todayMom"></div>
+  </div>
+  <div class="card">
+    <h2>📝 Nhật ký hôm nay</h2>
+    <div id="todayLog"></div>
+  </div>
+</section>
+
+<!-- ================= BÉ ================= -->
+<section id="tab-baby" class="tab">
+  <div class="card">
+    <h2>📅 7 ngày gần nhất</h2>
+    <div class="tbl-wrap" id="babyWeek"></div>
+  </div>
+  <div class="card">
+    <h2>📈 Cân nặng – chiều dài</h2>
+    <div class="grid g3">
+      <div><label>Ngày đo</label><input type="date" id="gDate"></div>
+      <div><label>Cân nặng (kg)</label><input type="number" step="0.01" id="gW" placeholder="VD: 4.25"></div>
+      <div><label>Chiều dài (cm)</label><input type="number" step="0.1" id="gL"></div>
+      <div><label>Vòng đầu (cm)</label><input type="number" step="0.1" id="gH"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="addGrowth()">+ Thêm số đo</button></div>
+    <canvas id="babyChart" style="margin-top:12px"></canvas>
+    <p class="muted">Vùng màu xanh: khoảng bình thường theo chuẩn WHO (−2SD đến +2SD). Đường nét đứt là trung vị. Bé tăng đều, song song đường chuẩn là tốt.</p>
+    <div class="tbl-wrap" id="growthTable"></div>
+  </div>
+  <div class="card">
+    <h2>💉 Lịch tiêm chủng</h2>
+    <p class="muted">Lịch tham khảo, gồm vắc-xin miễn phí (TCMR) và dịch vụ. Hãy đối chiếu với lịch của cơ sở tiêm chủng vì mỗi loại vắc-xin có lịch hơi khác nhau. Tích ô khi bé đã tiêm.</p>
+    <div class="tbl-wrap" id="vaccineTable"></div>
+  </div>
+</section>
+
+<!-- ================= MẸ ================= -->
+<section id="tab-mom" class="tab">
+  <div class="card">
+    <h2>🩺 Vấn đề sức khỏe của mẹ</h2>
+    <p class="muted">Chọn các vấn đề bạn đang gặp. Sổ sẽ tạo kế hoạch ăn uống và sinh hoạt riêng, đồng thời tự thêm thói quen vào danh sách mỗi ngày.</p>
+    <div id="issueChips"></div>
+    <div id="issuePlans"></div>
+  </div>
+
+  <div class="card">
+    <h2>✅ Thói quen lành mạnh mỗi ngày</h2>
+    <div class="row"><label style="margin:0">Ngày:</label><input type="date" id="dailyDate" style="width:auto" onchange="renderDaily()"></div>
+    <div id="dailyBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>📅 7 ngày gần nhất của mẹ</h2>
+    <div class="tbl-wrap" id="momWeek"></div>
+  </div>
+
+  <div class="card">
+    <h2>📏 Chỉ số sức khỏe</h2>
+    <div id="bmiBox"></div>
+    <div class="grid g3">
+      <div><label>Ngày</label><input type="date" id="mDate"></div>
+      <div><label>Cân nặng (kg)</label><input type="number" step="0.1" id="mW"></div>
+      <div><label>Vòng bụng (cm)</label><input type="number" step="0.5" id="mWaist"></div>
+      <div><label>Huyết áp tâm thu (số trên)</label><input type="number" id="mSys" placeholder="VD: 120"></div>
+      <div><label>Huyết áp tâm trương (số dưới)</label><input type="number" id="mDia" placeholder="VD: 80"></div>
+      <div><label>Đường huyết (mmol/L)</label><input type="number" step="0.1" id="mGlu"></div>
+      <div><label>Thời điểm đo đường</label><select id="mGluT"><option value="doi">Lúc đói (sáng)</option><option value="sau2h">2 giờ sau ăn</option></select></div>
+      <div><label>Ghi chú</label><input id="mNote" placeholder="VD: đau đầu, chóng mặt..."></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="addMetric()">+ Lưu chỉ số</button></div>
+    <canvas id="momChart" style="margin-top:12px"></canvas>
+    <div class="tbl-wrap" id="metricTable"></div>
+  </div>
+
+  <div class="card">
+    <h2>🚶‍♀️ Lộ trình vận động sau sinh</h2>
+    <div id="exerciseBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>🧠 Sức khỏe tinh thần – tự kiểm tra mỗi tuần</h2>
+    <p class="muted">Trong <b>2 tuần qua</b>, bạn gặp những điều sau thường xuyên đến mức nào?</p>
+    <div class="grid g2">
+      <div><label>1. Cảm thấy buồn, chán nản hoặc tuyệt vọng</label><select id="q1"></select></div>
+      <div><label>2. Ít hứng thú, không còn thấy vui khi làm mọi việc</label><select id="q2"></select></div>
+      <div><label>3. Lo lắng, bồn chồn, không dừng được việc lo nghĩ</label><select id="q3"></select></div>
+      <div><label>4. Có lúc nghĩ đến việc làm hại bản thân hoặc con</label><select id="q4"><option value="0">Không</option><option value="1">Có</option></select></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="addMood()">Xem kết quả và lưu</button></div>
+    <div id="moodResult"></div>
+    <div class="tbl-wrap" id="moodTable"></div>
+  </div>
+</section>
+
+<!-- ================= THỰC ĐƠN ================= -->
+<section id="tab-menu" class="tab">
+  <div class="card">
+    <h2>🎯 Lưu ý riêng theo vấn đề sức khỏe của mẹ</h2>
+    <div id="menuPersonal"></div>
+  </div>
+  <div class="card">
+    <h2>🍲 Thực đơn 7 ngày cho mẹ cho con bú (cả nhà ăn chung được)</h2>
+    <div class="tbl-wrap" id="menuTable"></div>
+    <h3>Cách dùng chung cho cả nhà</h3>
+    <ul>
+      <li>Cả nhà ăn chung bữa chính. Riêng mẹ ăn thêm <b>2–3 bữa phụ</b> và <b>1 cốc sữa trước khi ngủ</b>.</li>
+      <li>Múc phần canh của mẹ và của người cao tuổi ra trước, rồi mới nêm thêm cho người khác.</li>
+      <li>Mỗi bữa nên có đủ: ½ rau, ¼ đạm (thịt, cá, trứng, đậu), ¼ tinh bột. Ưu tiên gạo lứt, khoai, ngô.</li>
+      <li>Muối dưới 5 g/người/ngày, tính cả nước mắm và bột canh. Đường thêm vào dưới 25 g/ngày.</li>
+      <li>Ăn cá 2–3 bữa/tuần. Tránh cá kiếm, cá mập, cá thu vua, cá ngừ mắt to vì nhiều thủy ngân.</li>
+      <li>Trẻ trong nhà trên 1 tuổi ăn cùng món với người lớn, nhưng nêm nhạt và thái nhỏ.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CẢNH BÁO ================= -->
+<section id="tab-alert" class="tab">
+  <div class="alert red"><b>Gọi cấp cứu 115 hoặc đến viện ngay</b> khi có bất kỳ dấu hiệu nào dưới đây. Đừng chờ đến sáng mai.</div>
+  <div class="card">
+    <h2>👶 Bé (dưới 3 tháng tuổi)</h2>
+    <ul>
+      <li><b>Sốt từ 38°C trở lên</b> (đo ở nách hoặc hậu môn), hoặc thân nhiệt dưới 36°C.</li>
+      <li>Bỏ bú hoặc bú rất kém, li bì, khó đánh thức, khóc thét không dỗ được.</li>
+      <li>Thở nhanh (trên 60 lần/phút), thở rút lõm ngực, môi hoặc mặt tím tái, có cơn ngừng thở.</li>
+      <li>Vàng da xuất hiện trong 24 giờ đầu, vàng lan xuống bụng hoặc lòng bàn tay, bàn chân, hoặc vàng da kéo dài quá 2 tuần.</li>
+      <li><b>Phân bạc màu</b> (trắng như cò, vàng nhạt), phân có máu, nôn ra dịch xanh, nôn vọt nhiều lần.</li>
+      <li>Dưới 6 tã ướt/ngày khi bé đã trên 5 ngày tuổi, thóp lõm, môi khô.</li>
+      <li>Rốn đỏ, sưng, chảy mủ, có mùi hôi.</li>
+      <li>Co giật, gồng cứng người, mềm nhũn.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>🤱 Mẹ (6 tuần đầu sau sinh)</h2>
+    <ul>
+      <li>Ra máu nhiều, ướt đẫm 1 băng vệ sinh trong vòng 1 giờ, hoặc ra máu cục to hơn quả trứng.</li>
+      <li>Sốt trên 38°C, sản dịch có mùi hôi, đau bụng dưới tăng dần.</li>
+      <li><b>Huyết áp từ 160/110 trở lên</b>, hoặc từ 140/90 kèm đau đầu dữ dội, nhìn mờ, đau vùng thượng vị, phù mặt. Đây có thể là tiền sản giật sau sinh.</li>
+      <li>Đau ngực, khó thở, ho ra máu. Bắp chân sưng, nóng, đau một bên.</li>
+      <li>Vết mổ hoặc vết khâu tầng sinh môn sưng đỏ, chảy dịch hoặc mủ, bục chỉ.</li>
+      <li>Vú sưng nóng đỏ kèm sốt cao, rét run.</li>
+      <li>Có ý nghĩ làm hại bản thân hoặc con, nghe thấy hoặc nhìn thấy những thứ không có thật, lú lẫn. Hãy <b>nói ngay với người thân</b> và đi khám.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>📞 Số điện thoại cần lưu</h2>
+    <div class="grid g2" id="phoneBox"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sec sm" onclick="savePhones()">Lưu số điện thoại</button></div>
+  </div>
+</section>
+
+<!-- ================= CÀI ĐẶT ================= -->
+<section id="tab-settings" class="tab">
+  <div class="card">
+    <h2>👶 Thông tin bé</h2>
+    <div class="grid g3">
+      <div><label>Tên / tên ở nhà</label><input id="bName"></div>
+      <div><label>Ngày sinh</label><input type="date" id="bDob"></div>
+      <div><label>Giới tính</label><select id="bSex"><option value="gai">Bé gái</option><option value="trai">Bé trai</option></select></div>
+      <div><label>Cân nặng lúc sinh (kg)</label><input type="number" step="0.01" id="bBW"></div>
+      <div><label>Chiều dài lúc sinh (cm)</label><input type="number" step="0.1" id="bBL"></div>
+      <div><label>Cách nuôi</label><select id="bFeed"><option value="me">Bú mẹ hoàn toàn</option><option value="ket_hop">Bú mẹ + sữa công thức</option><option value="ct">Sữa công thức</option></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>💗 Thông tin mẹ</h2>
+    <div class="grid g3">
+      <div><label>Tên mẹ</label><input id="mName"></div>
+      <div><label>Cách sinh</label><select id="mBirth"><option value="thuong">Sinh thường</option><option value="mo">Sinh mổ</option></select></div>
+      <div><label>Năm sinh của mẹ</label><input type="number" id="mYear" placeholder="VD: 1994"></div>
+      <div><label>Chiều cao (cm)</label><input type="number" id="mH"></div>
+      <div><label>Cân nặng trước khi mang thai (kg)</label><input type="number" step="0.1" id="mPre"></div>
+      <div><label>Bệnh nền / thuốc đang dùng</label><input id="mMed" placeholder="VD: viên sắt, thuốc huyết áp..."></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn" onclick="saveProfile()">💾 Lưu thông tin</button></div>
+  </div>
+  <div class="card">
+    <h2>💾 Sao lưu dữ liệu</h2>
+    <p class="muted">Dữ liệu chỉ lưu trong trình duyệt của <b>máy này</b>. Nếu xóa lịch sử duyệt web thì dữ liệu sẽ mất, vì vậy nên <b>sao lưu mỗi tuần</b>. Muốn chuyển sang máy khác thì sao lưu ở máy cũ rồi khôi phục ở máy mới.</p>
+    <div class="row">
+      <button class="btn green" onclick="exportJSON()">⬇️ Sao lưu (.json)</button>
+      <label class="btn blue" style="color:#fff;margin:0">⬆️ Khôi phục<input type="file" accept=".json" style="display:none" onchange="importJSON(this)"></label>
+      <button class="btn sec" onclick="exportCSV('baby')">📄 Nhật ký bé (.csv / Excel)</button>
+      <button class="btn sec" onclick="exportCSV('mom')">📄 Chỉ số mẹ (.csv / Excel)</button>
+      <button class="btn red" onclick="resetAll()">🗑️ Xóa toàn bộ</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📖 Hướng dẫn nhanh</h2>
+    <ol>
+      <li><b>Lần đầu:</b> nhập thông tin bé và mẹ ở trang này, sau đó bấm Lưu.</li>
+      <li><b>Mỗi lần bé bú, thay tã hoặc ngủ:</b> vào tab 🏠 Hôm nay và bấm nút tương ứng. Có thể sửa giờ nếu ghi bù.</li>
+      <li><b>Mẹ:</b> vào tab 💗 Mẹ, chọn vấn đề sức khỏe, rồi mỗi tối tích các thói quen đã làm được.</li>
+      <li><b>Mỗi tuần:</b> cân bé và mẹ, làm bài tự kiểm tra tinh thần, rồi sao lưu dữ liệu.</li>
+      <li><b>Đi khám:</b> mở tab 👶 Bé để bác sĩ xem biểu đồ cân nặng và bảng 7 ngày.</li>
+    </ol>
+    <p class="muted">Sổ này chỉ để theo dõi và tham khảo, không thay thế chẩn đoán của bác sĩ.</p>
+  </div>
+</section>
+</main>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="box" id="modalBox"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ===================== DỮ LIỆU ===================== */
+const KEY='so_me_va_be_v1';
+const DEF={baby:{name:'',dob:'',sex:'gai',birthWeight:'',birthLength:'',feed:'me'},
+  mom:{name:'',birthType:'thuong',year:'',height:'',prePregWeight:'',med:'',issues:[],customHabits:[],phones:{}},
+  logs:[],growth:[],vaccines:{},momDaily:{},momMetrics:[],moodChecks:[],timer:null};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return clone(DEF);
+  const s=Object.assign(clone(DEF),d);s.baby=Object.assign(clone(DEF.baby),d.baby||{});s.mom=Object.assign(clone(DEF.mom),d.mom||{});return s}catch(e){return clone(DEF)}}
+let S=load();
+function persist(){localStorage.setItem(KEY,JSON.stringify(S))}
+function save(){persist();render()}
+
+/* ===================== TIỆN ÍCH ===================== */
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayKey=()=>dKey(new Date());
+const nowLocal=()=>{const d=new Date();return dKey(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+const fmtD=k=>{if(!k)return'';const[y,m,d]=k.slice(0,10).split('-');return d+'/'+m+'/'+y};
+const fmtT=t=>t?t.slice(11,16):'';
+const parseD=k=>{const[y,m,d]=k.slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
+const daysBetween=(a,b)=>Math.round((parseD(b)-parseD(a))/86400000);
+const addDays=(k,n)=>{const d=parseD(k);d.setDate(d.getDate()+n);return dKey(d)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function babyAgeDays(k){return S.baby.dob?daysBetween(S.baby.dob,k||todayKey()):null}
+function ageText(days){if(days==null)return'';if(days<0)return'chưa sinh';
+  if(days<60)return days+' ngày tuổi ('+Math.floor(days/7)+' tuần '+(days%7)+' ngày)';
+  const m=Math.floor(days/30.44);return m+' tháng '+Math.round(days-m*30.44)+' ngày tuổi'}
+
+/* ===================== NỘI DUNG CHUYÊN MÔN ===================== */
+const ISSUES=[
+ {id:'thieu_mau',icon:'🩸',name:'Thiếu máu, hay chóng mặt',
+  eat:['Thịt bò, thịt lợn nạc, lòng đỏ trứng, tôm, cá','Gan lợn hoặc gan gà 1 lần/tuần (50–70 g)','Rau xanh đậm: rau dền, rau ngót, cải bó xôi, súp lơ xanh','Đậu đen, đậu đỏ, đậu lăng, vừng','Ăn kèm quả giàu vitamin C (cam, ổi, kiwi, bưởi) để hấp thu sắt tốt hơn'],
+  limit:['Trà, cà phê trong vòng 1 giờ trước và sau bữa ăn (cản hấp thu sắt)','Uống viên sắt cùng lúc với sữa hoặc viên canxi (nên cách nhau 2 giờ)'],
+  habits:['Uống viên sắt theo chỉ định, kèm nước cam (không uống với sữa)','Có ít nhất 1 món giàu sắt trong bữa trưa hoặc tối'],
+  track:'Ghi lại các lần chóng mặt, mệt khi leo cầu thang. Xét nghiệm lại công thức máu sau 4–8 tuần uống sắt.',
+  doctor:'Ngất xỉu, khó thở, tim đập nhanh khi đang nghỉ, da và niêm mạc rất nhợt.'},
+ {id:'tao_bon',icon:'🚽',name:'Táo bón, trĩ',
+  eat:['Rau xanh ít nhất 2 bát/ngày: rau lang, mồng tơi, rau đay, cải','Khoai lang, yến mạch, ngô, gạo lứt','Quả: đu đủ chín, thanh long, chuối chín, mận, lê','Sữa chua, uống đủ 2,5–3 lít nước/ngày'],
+  limit:['Đồ chiên rán, bánh mì trắng, đồ cay nóng','Nhịn đi ngoài, ngồi bồn cầu quá 5 phút, rặn mạnh'],
+  habits:['Uống 1 cốc nước ấm ngay khi ngủ dậy','Ăn ít nhất 2 bát rau trong ngày','Đi vệ sinh vào cùng một giờ, kê ghế thấp dưới chân'],
+  track:'Ghi số ngày chưa đi ngoài vào phần ghi chú của mỗi ngày.',
+  doctor:'Hơn 3 ngày không đi ngoài dù đã ăn nhiều rau, chảy máu nhiều, búi trĩ sa ra và đau dữ dội.'},
+ {id:'it_sua',icon:'🥛',name:'Ít sữa',
+  eat:['Ăn đủ bữa, thêm 1 bữa phụ (đừng nhịn để giảm cân)','Canh móng giò hầm đu đủ xanh, canh rau ngót, cháo yến mạch, chè vừng đen','Uống 1 cốc nước hoặc sữa mỗi lần cho bú'],
+  limit:['Rượu bia, kể cả cơm rượu và rượu nếp','Thuốc cảm có pseudoephedrine, thuốc tránh thai chứa estrogen (hỏi bác sĩ trước)','Thức khuya, căng thẳng kéo dài'],
+  habits:['Cho bú hoặc vắt sữa ít nhất 8 lần trong 24 giờ, có 1 lần lúc 1–5 giờ sáng','Cho bé bú hết một bên rồi mới đổi bên','Da kề da với bé 30 phút','Ngủ bù khi bé ngủ'],
+  track:'Đo lượng sữa bằng <b>số tã ướt và cân nặng của bé</b> (tab Hôm nay và tab Bé), không đo bằng cảm giác căng vú.',
+  doctor:'Bé dưới 6 tã ướt/ngày sau ngày thứ 5, chưa lấy lại cân nặng lúc sinh sau 2 tuần, hoặc tăng dưới 500 g/tháng. Nên gặp chuyên gia tư vấn sữa mẹ.'},
+ {id:'tac_sua',icon:'🤕',name:'Tắc tia sữa, đau đầu ti',
+  eat:['Ăn uống bình thường, đủ nước','Giảm bớt đồ nhiều dầu mỡ nếu hay bị tắc'],
+  limit:['Day, bóp vú thật mạnh (dễ làm tổn thương mô và sưng thêm)','Vắt kiệt sữa quá mức ngoài nhu cầu của bé (càng vắt càng tiết nhiều)','Áo ngực chật, có gọng; nằm sấp đè lên vú'],
+  habits:['Kiểm tra khớp ngậm: bé mở miệng rộng, ngậm cả phần lớn quầng vú','Chườm mát 10–15 phút sau mỗi cữ bú để giảm sưng','Mặc áo ngực rộng, không gọng','Vuốt nhẹ từ vú về phía nách (dẫn lưu bạch huyết), không day mạnh'],
+  track:'Ghi vị trí cục cứng và nhiệt độ cơ thể nếu thấy ớn lạnh.',
+  doctor:'Sốt trên 38,5°C, vùng đỏ lan rộng, có khối mềm lùng nhùng (nghi áp xe), không đỡ sau 24 giờ, đầu ti nứt chảy máu nhiều.'},
+ {id:'can_nang',icon:'⚖️',name:'Thừa cân sau sinh, muốn giảm cân',
+  eat:['Đĩa ăn: ½ rau, ¼ đạm nạc, ¼ tinh bột chậm (gạo lứt, khoai, ngô)','Bữa phụ: sữa chua không đường, trái cây, 1 nắm hạt','Ăn chậm, nhai kỹ, ăn rau trước'],
+  limit:['Trà sữa, nước ngọt, bánh kẹo, đồ chiên rán','Ăn nhiều tinh bột vào buổi tối','<b>Không</b> ăn kiêng khắt khe khi đang cho bú. Không giảm quá 0,5 kg/tuần, chỉ bắt đầu sau 6–8 tuần'],
+  habits:['Không uống đồ ngọt hôm nay','Đi bộ 20–30 phút (khi bác sĩ đã cho phép vận động)','Bữa tối trước 19h30, bữa đêm chỉ dùng sữa hoặc trái cây'],
+  track:'Cân và đo vòng bụng <b>mỗi tuần 1 lần</b>, cùng giờ buổi sáng, sau khi đi vệ sinh.',
+  doctor:'Sụt cân nhanh không rõ lý do (trên 1 kg/tuần) kèm mệt, run tay, tim nhanh. Có thể do tuyến giáp sau sinh.'},
+ {id:'huyet_ap',icon:'❤️',name:'Huyết áp cao',
+  eat:['Rau xanh, chuối, khoai lang, đậu, cá, sữa ít béo (chế độ DASH)','Nêm nhạt, dùng chanh, tỏi, gừng, rau thơm để tăng vị'],
+  limit:['Muối dưới 5 g/ngày; hạn chế nước chấm, dưa cà muối','Giò chả, xúc xích, mì tôm, đồ hộp','Cà phê đặc'],
+  habits:['Đo huyết áp sáng và tối, ghi vào mục Chỉ số','Nấu nhạt, không chấm thêm nước mắm','Uống thuốc huyết áp đúng giờ (nếu có)'],
+  track:'Đo lúc nghỉ ngơi, ngồi yên 5 phút, đo 2 lần cách nhau 1 phút. Mục tiêu dưới 140/90.',
+  doctor:'<b>Từ 160/110 trở lên</b>, hoặc từ 140/90 kèm đau đầu, nhìn mờ, đau thượng vị, khó thở: <b>đi cấp cứu</b>. Tiền sản giật có thể xảy ra đến 6 tuần sau sinh.'},
+ {id:'duong_huyet',icon:'🍬',name:'Tiểu đường thai kỳ, đường huyết cao',
+  eat:['Tinh bột chậm: gạo lứt, yến mạch, khoai lang, ngô, bún và phở ở lượng vừa phải','Thứ tự ăn: rau → đạm → cơm','Trái cây ít ngọt: ổi, táo, bưởi, cam, thanh long'],
+  limit:['Xôi, bánh ngọt, nước ngọt, nước ép trái cây','Trái cây rất ngọt: xoài chín, nhãn, vải, sầu riêng, mít','Quá 1 bát cơm mỗi bữa'],
+  habits:['Ăn rau trước, cơm sau','Đi bộ 10–15 phút sau bữa chính','Mỗi bữa không quá 1 bát cơm'],
+  track:'Làm <b>nghiệm pháp dung nạp glucose (OGTT) 4–12 tuần sau sinh</b>, sau đó kiểm tra đường huyết mỗi 1–3 năm. Mục tiêu: lúc đói dưới 5,6 mmol/L, 2 giờ sau ăn dưới 7,8 mmol/L.',
+  doctor:'Khát nhiều, tiểu nhiều, sụt cân nhanh; đường huyết lúc đói từ 7,0 mmol/L trở lên.'},
+ {id:'met_moi',icon:'😴',name:'Mất ngủ, mệt mỏi kéo dài',
+  eat:['Bữa phụ có đạm (sữa, trứng, hạt) thay cho chỉ ăn bánh','Thực phẩm giàu sắt và vitamin B12 (thịt, cá, trứng)'],
+  limit:['Cà phê, trà đặc sau 14 giờ','Dùng điện thoại trong khi bé ngủ (thời gian quý để ngủ bù)'],
+  habits:['Ngủ bù ít nhất 1 giấc khi bé ngủ','Nhờ người nhà trông 1 cữ đêm (cho bé bú bình sữa mẹ đã vắt)','Tắt điện thoại 30 phút trước khi ngủ'],
+  track:'Ghi tổng số giờ ngủ mỗi ngày ở phần Thói quen.',
+  doctor:'Mệt kèm sụt cân, tim nhanh, run tay, sợ nóng hoặc sợ lạnh bất thường (có thể do viêm tuyến giáp sau sinh). Không ngủ được dù bé đang ngủ.'},
+ {id:'tam_ly',icon:'🌧️',name:'Buồn chán, lo âu, dễ cáu',
+  eat:['Cá béo 2–3 lần/tuần (omega-3)','Ăn đúng bữa, không bỏ bữa (đói làm tâm trạng tệ hơn)'],
+  limit:['Rượu bia','Ở một mình suốt ngày, so sánh bản thân với người khác trên mạng xã hội'],
+  habits:['Ra ngoài trời, đón nắng nhẹ 15 phút','Kể với một người thân về cảm xúc của mình','10 phút cho riêng mình: tắm, nghe nhạc, đọc sách'],
+  track:'Làm bài tự kiểm tra tinh thần <b>mỗi tuần</b> ở cuối trang này.',
+  doctor:'Buồn chán quá 2 tuần, không chăm sóc được bản thân hoặc bé, có ý nghĩ làm hại bản thân hoặc con: <b>nói ngay với người thân và đi khám</b>.'},
+ {id:'dau_lung',icon:'🦴',name:'Đau lưng, cổ tay, khớp',
+  eat:['Canxi: sữa, sữa chua, tôm, cá nhỏ ăn cả xương, đậu phụ','Vitamin D: đón nắng sớm, cá, trứng'],
+  limit:['Cúi gập lưng khi bế hoặc thay tã cho bé','Bế bé một bên tay quá lâu'],
+  habits:['Ngồi có tựa lưng, kê gối đỡ dưới tay khi cho bú','Tập mèo–bò và nghiêng khung chậu: 2 hiệp × 10 lần','Khi bế bé từ dưới thấp: khuỵu gối, giữ lưng thẳng'],
+  track:'Ghi mức độ đau (0–10) vào phần ghi chú mỗi ngày.',
+  doctor:'Đau lan xuống chân, tê hoặc yếu chân, đau cổ tay nhiều khi cầm nắm (hội chứng De Quervain).'},
+ {id:'san_chau',icon:'🧘‍♀️',name:'Són tiểu, sàn chậu yếu, tách cơ bụng',
+  eat:['Đủ chất xơ để không phải rặn','Uống đủ nước (đừng uống ít để đỡ són tiểu)'],
+  limit:['Nâng vật nặng','Gập bụng (crunch), plank khi chưa kiểm tra tách cơ bụng','Cà phê, nước có ga (kích thích bàng quang)'],
+  habits:['Kegel 3 hiệp × 10 lần (siết 5 giây, thả lỏng 5 giây)','Thở bụng sâu 5 phút','Siết nhẹ sàn chậu trước khi ho, hắt hơi, bế bé'],
+  track:'Ghi số lần són tiểu trong ngày vào phần ghi chú.',
+  doctor:'Són tiểu quá 3 tháng không đỡ, cảm giác nặng hoặc có khối sa ở âm đạo. Nên khám phục hồi chức năng sàn chậu.'},
+ {id:'vet_mo',icon:'🩹',name:'Hồi phục sau sinh mổ',
+  eat:['Đạm để lành vết thương: thịt, cá, trứng, sữa','Vitamin C: cam, ổi, bưởi. Kẽm: thịt bò, hàu','Ăn thịt bò, đồ nếp <b>không</b> gây sẹo lồi (sẹo lồi là do cơ địa)'],
+  limit:['Nâng vật nặng hơn bé trong 6 tuần đầu','Tự ý bôi thuốc hay đắp lá lên vết mổ','Ngồi dậy bằng cách gập bụng (nên nghiêng người sang bên rồi chống tay)'],
+  habits:['Kiểm tra vết mổ: khô, không đỏ, không chảy dịch','Đi lại nhẹ nhàng 3–4 lần trong ngày','Ôm gối áp vào bụng khi ho hoặc hắt hơi'],
+  track:'Theo dõi vết mổ và nhiệt độ mỗi ngày trong 2 tuần đầu.',
+  doctor:'Sốt, vết mổ sưng đỏ, chảy dịch hoặc mủ, đau tăng dần, bục chỉ.'},
+ {id:'rung_toc',icon:'💇‍♀️',name:'Rụng tóc sau sinh',
+  eat:['Đạm, sắt, kẽm: thịt, trứng, cá, hải sản','Hạt: óc chó, hạt bí, vừng'],
+  limit:['Buộc tóc quá chặt, sấy và uốn nhiệt thường xuyên','Ăn kiêng khắt khe'],
+  habits:['Chải tóc nhẹ bằng lược thưa, buộc tóc lỏng'],
+  track:'Rụng tóc thường xảy ra ở tháng thứ 3–6 sau sinh và <b>tự hồi phục trước 12 tháng</b>.',
+  doctor:'Rụng thành mảng hói, hoặc kèm mệt, sụt cân. Nên kiểm tra tuyến giáp và chỉ số sắt.'}
+];
+const BASE_HABITS=[
+ {id:'b_meal',t:'Ăn đủ 3 bữa chính và 2 bữa phụ'},
+ {id:'b_veg',t:'Ăn ít nhất 3 phần rau và 2 phần quả'},
+ {id:'b_pro',t:'Mỗi bữa chính có 1 phần đạm (thịt, cá, trứng hoặc đậu)'},
+ {id:'b_vit',t:'Uống vitamin, sắt, canxi theo chỉ định'},
+ {id:'b_move',t:'Vận động nhẹ phù hợp với tuần sau sinh (xem Lộ trình vận động)'},
+ {id:'b_rest',t:'Nghỉ ngơi hoặc ngủ bù ít nhất 1 lần trong ngày'},
+ {id:'b_me',t:'Dành 10 phút thư giãn cho bản thân'}
+];
+const STAGES=[
+ {from:0,to:2,name:'Tuần 0–2: Nghỉ ngơi và phục hồi',items:['Thở bụng sâu 5 phút, 2–3 lần/ngày','Kegel nhẹ (khi không còn đau): 10 lần × 2 hiệp','Đi lại trong nhà; xoay cổ chân khi nằm để phòng huyết khối','Chưa tập bụng, chưa nâng vật nặng']},
+ {from:2,to:6,name:'Tuần 2–6: Vận động nhẹ',items:['Đi bộ chậm 10–20 phút/ngày, tăng dần','Kegel 3 hiệp × 10 lần/ngày','Nghiêng khung chậu, cầu mông nhẹ, giãn cơ cổ vai gáy','Dừng lại nếu ra máu nhiều hơn hoặc đau tăng']},
+ {from:6,to:12,name:'Tuần 6–12: Sau khám hậu sản (khi bác sĩ cho phép)',items:['Đi bộ nhanh 30 phút, 5 ngày/tuần','Yoga sau sinh; bài tập cơ trung tâm nhẹ: dead bug, bird dog','Tự kiểm tra tách cơ bụng; nếu khe hở rộng hơn 2 ngón tay thì tập theo hướng dẫn chuyên môn','Bơi được khi đã hết sản dịch và vết thương đã lành']},
+ {from:12,to:26,name:'Tháng 3–6: Tăng dần cường độ',items:['Mục tiêu 150 phút vận động vừa mỗi tuần (VD: 30 phút × 5 ngày)','Tập sức mạnh 2 buổi/tuần với dây kháng lực hoặc tạ nhẹ','Chạy bộ chỉ khi không són tiểu, không cảm giác nặng vùng kín','Cho bé bú trước khi tập để đỡ căng vú']},
+ {from:26,to:999,name:'Sau 6 tháng: Duy trì lối sống năng động',items:['Duy trì 150–300 phút/tuần, kết hợp cardio và sức mạnh','Đặt mục tiêu cụ thể: đi bộ 7.000–8.000 bước/ngày','Khám sức khỏe định kỳ: huyết áp, đường huyết, mỡ máu']}
+];
+const MENU=[
+ ['Thứ 2','Phở bò','Sữa chua + chuối','Cơm, cá basa kho nhạt, canh rau ngót thịt bằm, su su luộc','Sữa ấm + vài hạt óc chó','Cơm, gà rang gừng, canh bí đỏ, cải ngọt xào'],
+ ['Thứ 3','Cháo yến mạch thịt bằm + 1 quả trứng','Đu đủ chín','Cơm gạo lứt, bò xào súp lơ, canh mồng tơi nấu tôm','Sữa + bánh quy yến mạch','Cơm, cá hồi (hoặc cá trích) áp chảo, canh cải nấu gừng, bí xanh luộc'],
+ ['Thứ 4','Bún mọc hoặc bún thịt nạc','Sữa chua + thanh long','Cơm, tôm rim nhạt, canh móng giò hầm đu đủ xanh, rau muống luộc','Chè đậu đen ít đường','Cơm, trứng hấp thịt, canh bí đao nấu sườn, cải chíp luộc'],
+ ['Thứ 5','Bánh mì trứng + 1 cốc sữa','Ổi hoặc cam','Cơm, thịt nạc rim, canh cua mồng tơi, đậu phụ luộc','Khoai lang luộc + sữa','Cơm, cá diêu hồng hấp gừng, canh rau ngót, đậu cô ve xào'],
+ ['Thứ 6','Cháo gà hạt sen','Sữa chua','Cơm, bò hầm cà rốt khoai tây, canh rau dền, dưa chuột','Sinh tố bơ ít đường','Cơm, đậu phụ nhồi thịt sốt cà chua, canh mướp nấu tôm, rau lang luộc'],
+ ['Thứ 7','Miến gà','Chuối + sữa','Cơm, cá nục kho nhạt, canh bầu nấu tôm, cải bó xôi xào tỏi','Chè vừng đen','Cơm, gan lợn xào hành (1 lần/tuần), canh cải thịt bằm, bí đỏ hấp'],
+ ['CN','Bún cá rô đồng','Hoa quả theo mùa','Cơm, gà hầm nấm hạt sen, cải luộc, đậu phụ sốt cà','Sữa + 1 nắm hạt','Cơm, tôm hấp, canh sườn nấu khoai sọ, súp lơ luộc']
+];
+const VACCINES=[
+ {k:'bcg',d:0,n:'Lao (BCG)',note:'Càng sớm càng tốt, trong tháng đầu'},
+ {k:'vgb0',d:0,n:'Viêm gan B sơ sinh',note:'Trong 24 giờ đầu sau sinh'},
+ {k:'h1',d:60,n:'6in1 hoặc 5in1 – mũi 1',note:'Bạch hầu, ho gà, uốn ván, bại liệt, Hib, viêm gan B'},
+ {k:'r1',d:60,n:'Rota (uống) – liều 1',note:'Từ 6 tuần tuổi; phải uống xong trước giới hạn tuổi của từng loại'},
+ {k:'p1',d:60,n:'Phế cầu – mũi 1',note:'Lịch phụ thuộc loại vắc-xin'},
+ {k:'h2',d:90,n:'6in1 hoặc 5in1 – mũi 2',note:''},
+ {k:'r2',d:90,n:'Rota – liều 2',note:''},
+ {k:'p2',d:90,n:'Phế cầu – mũi 2',note:''},
+ {k:'h3',d:120,n:'6in1 hoặc 5in1 – mũi 3',note:''},
+ {k:'r3',d:120,n:'Rota – liều 3',note:'Chỉ áp dụng với loại 3 liều'},
+ {k:'p3',d:120,n:'Phế cầu – mũi 3',note:'Tùy loại vắc-xin'},
+ {k:'f1',d:180,n:'Cúm – mũi 1',note:'Từ 6 tháng tuổi'},
+ {k:'f2',d:210,n:'Cúm – mũi 2',note:'Cách mũi 1 ít nhất 4 tuần; sau đó nhắc lại mỗi năm'},
+ {k:'mbc',d:180,n:'Não mô cầu BC – mũi 1',note:'Từ 6 tháng (dịch vụ); mũi 2 cách 6–8 tuần'},
+ {k:'soi',d:270,n:'Sởi (hoặc Sởi–Quai bị–Rubella)',note:'Từ 9 tháng tuổi'},
+ {k:'macwy',d:270,n:'Não mô cầu ACYW',note:'Từ 9 tháng (dịch vụ)'},
+ {k:'vnnb',d:270,n:'Viêm não Nhật Bản',note:'Từ 9 tháng (dịch vụ) hoặc 12 tháng (TCMR)'},
+ {k:'mmr',d:365,n:'Sởi–Quai bị–Rubella (MMR)',note:'12 tháng tuổi'},
+ {k:'tdau',d:365,n:'Thủy đậu',note:'Từ 12 tháng tuổi'},
+ {k:'vga',d:365,n:'Viêm gan A',note:'Từ 12 tháng tuổi'},
+ {k:'p4',d:365,n:'Phế cầu – mũi nhắc',note:'12–15 tháng tuổi'},
+ {k:'h4',d:540,n:'6in1 hoặc 5in1 – mũi nhắc',note:'Khoảng 18 tháng tuổi'}
+];
+// WHO cân nặng theo tuổi (kg), tháng 0–12: [-2SD, trung vị, +2SD]
+const WHO={
+ trai:{l:[2.5,3.4,4.3,5.0,5.6,6.0,6.4,6.7,6.9,7.1,7.4,7.6,7.7],m:[3.3,4.5,5.6,6.4,7.0,7.5,7.9,8.3,8.6,8.9,9.2,9.4,9.6],h:[4.4,5.8,7.1,8.0,8.7,9.3,9.8,10.3,10.7,11.0,11.4,11.7,12.0]},
+ gai:{l:[2.4,3.2,3.9,4.5,5.0,5.4,5.7,6.0,6.3,6.5,6.7,6.9,7.0],m:[3.2,4.2,5.1,5.8,6.4,6.9,7.3,7.6,7.9,8.2,8.5,8.7,8.9],h:[4.2,5.5,6.6,7.5,8.2,8.8,9.3,9.8,10.2,10.5,10.9,11.2,11.5]}
+};
+const LOGTYPES={
+ bu_me:{icon:'🤱',name:'Bú mẹ'},bu_binh:{icon:'🍼',name:'Bú bình'},ta_uot:{icon:'💧',name:'Tã ướt'},
+ ta_ban:{icon:'💩',name:'Tã bẩn'},ngu:{icon:'😴',name:'Ngủ'},nhiet_do:{icon:'🌡️',name:'Nhiệt độ'},vat_sua:{icon:'🥛',name:'Mẹ vắt sữa'}
+};
+const STOOL=['Vàng (bình thường)','Xanh lá','Nâu','Đen – phân su (3 ngày đầu)','Trắng / bạc màu ⚠️','Có máu ⚠️','Lỏng toàn nước ⚠️'];
+const FREQ=['Không lần nào','Vài ngày','Hơn nửa số ngày','Gần như mỗi ngày'];
+const MOODS=['😢','🙁','😐','🙂','😄'];
+
+/* ===================== TAB ===================== */
+let curTab='today';
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function showTab(t){curTab=t;document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+ document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('active',s.id==='tab-'+t));render();window.scrollTo(0,0)}
+
+/* ===================== GHI NHẬT KÝ BÉ ===================== */
+function openLog(type,preset={},editId){
+ const L=editId?S.logs.find(x=>x.id===editId):Object.assign({type,t:nowLocal()},preset);
+ type=L.type;const T=LOGTYPES[type];let f='';
+ if(type==='bu_me')f+=`<div><label>Bên</label><select id="fSide">${['Trái','Phải','Cả hai'].map(s=>`<option ${L.side===s?'selected':''}>${s}</option>`).join('')}</select></div>
+   <div><label>Thời gian bú (phút)</label><input type="number" id="fMin" value="${L.min??15}"></div>`;
+ if(type==='bu_binh')f+=`<div><label>Lượng (ml)</label><input type="number" id="fMl" value="${L.ml??60}"></div>
+   <div><label>Loại sữa</label><select id="fKind">${['Sữa mẹ vắt','Sữa công thức'].map(s=>`<option ${L.kind===s?'selected':''}>${s}</option>`).join('')}</select></div>`;
+ if(type==='vat_sua')f+=`<div><label>Lượng (ml)</label><input type="number" id="fMl" value="${L.ml??60}"></div>`;
+ if(type==='ta_ban')f+=`<div><label>Màu, tính chất</label><select id="fColor">${STOOL.map(s=>`<option ${L.color===s?'selected':''}>${s}</option>`).join('')}</select></div>`;
+ if(type==='ngu')f+=`<div><label>Ngủ bao lâu (phút)</label><input type="number" id="fMin" value="${L.min??60}"></div>`;
+ if(type==='nhiet_do')f+=`<div><label>Nhiệt độ (°C)</label><input type="number" step="0.1" id="fTemp" value="${L.temp??36.8}"></div>`;
+ $('modalBox').innerHTML=`<h2>${T.icon} ${T.name}</h2><div class="grid">
+   <div><label>Thời điểm</label><input type="datetime-local" id="fT" value="${L.t}"></div>${f}
+   <div><label>Ghi chú</label><input id="fNote" value="${esc(L.note||'')}"></div></div>
+   <div class="row"><button class="btn" onclick="saveLog('${type}','${editId||''}')">Lưu</button><button class="btn sec" onclick="closeModal()">Hủy</button></div>`;
+ $('modal').classList.remove('hidden');
+}
+function closeModal(){$('modal').classList.add('hidden')}
+function saveLog(type,editId){
+ const L={id:editId||uid(),type,t:$('fT').value||nowLocal(),note:$('fNote').value.trim()};
+ if($('fSide'))L.side=$('fSide').value;
+ if($('fMin'))L.min=num($('fMin').value)||0;
+ if($('fMl'))L.ml=num($('fMl').value)||0;
+ if($('fKind'))L.kind=$('fKind').value;
+ if($('fColor'))L.color=$('fColor').value;
+ if($('fTemp'))L.temp=num($('fTemp').value);
+ if(editId){const i=S.logs.findIndex(x=>x.id===editId);S.logs[i]=L}else S.logs.push(L);
+ closeModal();save();toast('Đã lưu ✓');
+ const age=babyAgeDays(L.t);
+ if(type==='nhiet_do'&&L.temp!=null&&(L.temp>=38||L.temp<36))
+   alertBox(`🌡️ Nhiệt độ ${L.temp}°C là <b>bất thường</b>.`+(age!=null&&age<90?' Trẻ dưới 3 tháng tuổi bị sốt cần <b>đưa đi khám ngay</b>.':' Hãy theo dõi sát và đưa bé đi khám nếu bé li bì, bỏ bú hoặc sốt kéo dài.'));
+ if(type==='ta_ban'&&/⚠️/.test(L.color))alertBox('💩 Phân <b>'+esc(L.color.replace(' ⚠️',''))+'</b> là dấu hiệu cần <b>đưa bé đi khám sớm</b>. Nên chụp ảnh tã để cho bác sĩ xem.');
+}
+function alertBox(html){$('modalBox').innerHTML=`<div class="alert red">${html}</div><button class="btn" onclick="closeModal()">Tôi đã hiểu</button>`;$('modal').classList.remove('hidden')}
+function delLog(id){if(confirm('Xóa mục này?')){S.logs=S.logs.filter(x=>x.id!==id);save()}}
+function logDesc(L){
+ switch(L.type){
+  case'bu_me':return`${L.side||''} · ${L.min||0} phút`;
+  case'bu_binh':return`${L.ml||0} ml · ${L.kind||''}`;
+  case'vat_sua':return`${L.ml||0} ml`;
+  case'ta_ban':return L.color||'';
+  case'ngu':return`${L.min||0} phút`;
+  case'nhiet_do':return`${L.temp}°C`;
+  default:return''}
+}
+/* Bấm giờ bú */
+function startTimer(side){S.timer={side,start:Date.now()};save()}
+function stopTimer(){const tm=S.timer;if(!tm)return;const min=Math.max(1,Math.round((Date.now()-tm.start)/60000));
+ const d=new Date(tm.start);S.logs.push({id:uid(),type:'bu_me',side:tm.side,min,t:dKey(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes()),note:''});S.timer=null;save();toast('Đã ghi '+min+' phút bú '+tm.side)}
+function renderTimer(){const b=$('timerBox');
+ if(S.timer){const s=Math.floor((Date.now()-S.timer.start)/1000);
+  b.innerHTML=`<div class="timer" onclick="stopTimer()">⏱️ Đang bú bên ${S.timer.side}: ${pad(Math.floor(s/60))}:${pad(s%60)}. Bấm vào đây để dừng và lưu</div>`}
+ else b.innerHTML=`<div class="row" style="margin-top:10px"><span class="muted">⏱️ Bấm giờ bú:</span><button class="btn sec sm" onclick="startTimer('Trái')">Bắt đầu bên trái</button><button class="btn sec sm" onclick="startTimer('Phải')">Bắt đầu bên phải</button></div>`}
+setInterval(()=>{if(S.timer&&curTab==='today')renderTimer()},1000);
+setInterval(()=>{if(curTab==='today'&&!S.timer)renderTodayStats()},60000);
+
+function dayStats(k){const L=S.logs.filter(x=>x.t.slice(0,10)===k);
+ return{feeds:L.filter(x=>x.type==='bu_me'||x.type==='bu_binh').length,wet:L.filter(x=>x.type==='ta_uot').length,
+  dirty:L.filter(x=>x.type==='ta_ban').length,ml:L.filter(x=>x.type==='bu_binh').reduce((a,x)=>a+(x.ml||0),0),
+  pump:L.filter(x=>x.type==='vat_sua').reduce((a,x)=>a+(x.ml||0),0),sleep:L.filter(x=>x.type==='ngu').reduce((a,x)=>a+(x.min||0),0),
+  temps:L.filter(x=>x.type==='nhiet_do').map(x=>x.temp)}}
+
+/* ===================== RENDER ===================== */
+function render(){
+ const ad=babyAgeDays();
+ $('hdrSub').textContent=S.baby.dob?`${S.baby.name||'Bé'}: ${ageText(ad)} · Mẹ ${S.mom.name||''} sau sinh ${Math.floor((ad||0)/7)} tuần`:'Vào tab ⚙️ Cài đặt để nhập thông tin ban đầu';
+ if(curTab==='today')renderToday();
+ if(curTab==='baby')renderBaby();
+ if(curTab==='mom')renderMom();
+ if(curTab==='menu')renderMenu();
+ if(curTab==='alert')renderPhones();
+ if(curTab==='settings')renderSettings();
+}
+function renderToday(){
+ $('setupHint').innerHTML=S.baby.dob?'':`<div class="alert blue">👋 Chào bạn! Hãy vào <b>⚙️ Cài đặt</b> để nhập ngày sinh của bé và thông tin của mẹ trước nhé. <button class="btn sm" onclick="showTab('settings')">Đi tới Cài đặt</button></div>`;
+ renderTimer();renderTodayStats();
+ const k=todayKey();const L=S.logs.filter(x=>x.t.slice(0,10)===k).sort((a,b)=>b.t.localeCompare(a.t));
+ $('todayLog').innerHTML=L.length?`<table><tr><th>Giờ</th><th>Hoạt động</th><th>Chi tiết</th><th></th></tr>${L.map(x=>`<tr><td>${fmtT(x.t)}</td><td>${LOGTYPES[x.type].icon} ${LOGTYPES[x.type].name}</td><td>${esc(logDesc(x))}${x.note?'<br><span class="muted">'+esc(x.note)+'</span>':''}</td><td style="white-space:nowrap"><button class="del" title="Sửa" onclick="openLog('',{},'${x.id}')">✏️</button><button class="del" title="Xóa" onclick="delLog('${x.id}')">✕</button></td></tr>`).join('')}</table>`:'<p class="muted">Chưa có ghi chép nào hôm nay.</p>';
+ // Mẹ
+ const d=S.momDaily[k]||{};const items=habitList();const done=items.filter(h=>d.habits&&d.habits[h.id]).length;const pct=items.length?Math.round(done/items.length*100):0;
+ $('todayMom').innerHTML=`<div class="row" style="justify-content:space-between"><span>Thói quen: <b>${done}/${items.length}</b></span><span>Nước: <b>${d.water||0}/10 cốc</b></span><span>Tâm trạng: ${d.mood?MOODS[d.mood-1]:'—'}</span></div>
+  <div class="bar" style="margin:8px 0"><i style="width:${pct}%"></i></div>
+  <div class="row"><button class="btn sm" onclick="addWater(1)">+1 cốc nước 💧</button><button class="btn sec sm" onclick="showTab('mom')">Mở danh sách thói quen →</button></div>`;
+}
+function renderTodayStats(){
+ const k=todayKey(),s=dayStats(k),age=babyAgeDays();
+ const lastFeed=S.logs.filter(x=>x.type==='bu_me'||x.type==='bu_binh').sort((a,b)=>b.t.localeCompare(a.t))[0];
+ let since='—',sinceCls='';
+ if(lastFeed){const m=Math.round((Date.now()-new Date(lastFeed.t).getTime())/60000);since=m<0?'—':Math.floor(m/60)+' giờ '+(m%60)+' phút';sinceCls=m>240?'warn':'ok'}
+ const wetTarget=age==null?6:(age<5?Math.max(1,age+1):6);
+ const cls=(v,t)=>v>=t?'ok':'warn';
+ $('todayStats').innerHTML=`
+  <div class="stat ${cls(s.feeds,8)}"><small>Số cữ bú</small><b>${s.feeds}</b><small>mục tiêu 8–12</small></div>
+  <div class="stat ${cls(s.wet,wetTarget)}"><small>Tã ướt</small><b>${s.wet}</b><small>mục tiêu ≥ ${wetTarget}</small></div>
+  <div class="stat"><small>Tã bẩn</small><b>${s.dirty}</b><small>${age!=null&&age<42?'thường ≥ 3 (6 tuần đầu)':'tùy bé'}</small></div>
+  <div class="stat ${sinceCls}"><small>Từ cữ bú gần nhất</small><b style="font-size:18px">${since}</b><small>${lastFeed?'lúc '+fmtT(lastFeed.t):''}</small></div>
+  <div class="stat"><small>Bú bình</small><b>${s.ml} ml</b><small>mẹ vắt: ${s.pump} ml</small></div>
+  <div class="stat"><small>Ngủ</small><b>${(s.sleep/60).toFixed(1)} giờ</b><small>sơ sinh: 14–17 giờ/ngày</small></div>`;
+ $('todayHint').innerHTML=age!=null&&age<14?'💡 Trong 2 tuần đầu, không để bé ngủ quá 3 giờ mà không bú. Nếu cần, hãy đánh thức bé dậy bú.':'💡 Mỗi lần ghi bú được tính là 1 cữ. Nếu bé bú cả hai bên trong cùng một lần, chọn "Cả hai".';
+}
+
+function renderBaby(){
+ // 7 ngày
+ let rows='';for(let i=0;i<7;i++){const k=addDays(todayKey(),-i),s=dayStats(k);
+  rows+=`<tr><td>${fmtD(k)}</td><td>${s.feeds}</td><td>${s.wet}</td><td>${s.dirty}</td><td>${s.ml}</td><td>${(s.sleep/60).toFixed(1)}</td><td>${s.temps.length?Math.max(...s.temps)+'°C':''}</td></tr>`}
+ $('babyWeek').innerHTML=`<table><tr><th>Ngày</th><th>Cữ bú</th><th>Tã ướt</th><th>Tã bẩn</th><th>Bú bình (ml)</th><th>Ngủ (giờ)</th><th>Nhiệt độ cao nhất</th></tr>${rows}</table>`;
+ // tăng trưởng
+ if(!$('gDate').value)$('gDate').value=todayKey();
+ const G=growthPoints();
+ $('growthTable').innerHTML=G.length?`<table><tr><th>Ngày</th><th>Tuổi</th><th>Cân nặng</th><th>Tăng/tuần</th><th>Dài</th><th>Vòng đầu</th><th></th></tr>${G.map((g,i)=>{
+   let gain='';if(i>0){const dd=daysBetween(G[i-1].date,g.date);if(dd>0){const gw=Math.round((g.weight-G[i-1].weight)*1000/dd*7);gain=`<span class="badge ${gw>=150?'ok':gw>=100?'warn':'bad'}">${gw>0?'+':''}${gw} g</span>`}}
+   return`<tr><td>${fmtD(g.date)}</td><td>${g.age!=null?g.age+' ngày':''}</td><td>${g.weight??''} kg</td><td>${gain}</td><td>${g.length??''}</td><td>${g.head??''}</td><td>${g.id?`<button class="del" onclick="delGrowth('${g.id}')">✕</button>`:'<span class="muted">lúc sinh</span>'}</td></tr>`}).join('')}</table>
+   <p class="muted">Gợi ý tăng cân: 0–3 tháng khoảng 150–200 g/tuần; 3–6 tháng khoảng 100–150 g/tuần.</p>`:'<p class="muted">Chưa có số đo. Hãy nhập ngày sinh và cân nặng lúc sinh ở Cài đặt.</p>';
+ drawBabyChart(G);
+ // tiêm chủng
+ if(!S.baby.dob){$('vaccineTable').innerHTML='<p class="muted">Cần nhập ngày sinh của bé để tính lịch tiêm.</p>';return}
+ const tk=todayKey();
+ $('vaccineTable').innerHTML=`<table><tr><th>✓</th><th>Dự kiến</th><th>Vắc-xin</th><th>Trạng thái</th></tr>${VACCINES.map(v=>{
+   const due=addDays(S.baby.dob,v.d),st=S.vaccines[v.k];let badge;
+   if(st&&st.done)badge=`<span class="badge ok">Đã tiêm ${fmtD(st.date)}</span>`;
+   else{const diff=daysBetween(tk,due);badge=diff<0?`<span class="badge bad">Quá hạn ${-diff} ngày</span>`:diff<=14?`<span class="badge warn">Sắp đến (${diff} ngày)</span>`:'<span class="badge">Chưa đến</span>'}
+   return`<tr><td><input type="checkbox" style="width:18px;height:18px" ${st&&st.done?'checked':''} onchange="toggleVac('${v.k}',this.checked)"></td><td>${fmtD(due)}</td><td><b>${v.n}</b><br><span class="muted">${v.note}</span></td><td>${badge}</td></tr>`}).join('')}</table>`;
+}
+function growthPoints(){
+ const G=S.growth.map(g=>({...g,age:babyAgeDays(g.date)}));
+ if(S.baby.dob&&num(S.baby.birthWeight))G.push({date:S.baby.dob,weight:num(S.baby.birthWeight),length:num(S.baby.birthLength),age:0});
+ return G.filter(g=>g.weight!=null).sort((a,b)=>a.date.localeCompare(b.date))}
+function addGrowth(){const w=num($('gW').value);if(!w){toast('Hãy nhập cân nặng');return}
+ S.growth.push({id:uid(),date:$('gDate').value||todayKey(),weight:w,length:num($('gL').value),head:num($('gH').value)});
+ ['gW','gL','gH'].forEach(i=>$(i).value='');save();toast('Đã lưu số đo ✓')}
+function delGrowth(id){if(confirm('Xóa số đo này?')){S.growth=S.growth.filter(g=>g.id!==id);save()}}
+function toggleVac(k,on){S.vaccines[k]=on?{done:true,date:todayKey()}:null;if(on){const d=prompt('Ngày tiêm (dd/mm/yyyy):',fmtD(todayKey()));
+ if(d&&/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(d.trim())){const[dd,mm,yy]=d.trim().split('/');S.vaccines[k].date=yy+'-'+pad(+mm)+'-'+pad(+dd)}}save()}
+
+/* ===================== BIỂU ĐỒ ===================== */
+function setupCanvas(cv){const dpr=window.devicePixelRatio||1,w=cv.clientWidth||600,h=cv.clientHeight||260;cv.width=w*dpr;cv.height=h*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);return{c,w,h}}
+function chart(cv,{series=[],band=null,xFmt=x=>x,yUnit='',empty='Chưa có dữ liệu'}){
+ const{c,w,h}=setupCanvas(cv);const pts=[];series.forEach(s=>s.data.forEach(p=>pts.push(p)));
+ if(band)band.forEach(b=>{pts.push([b[0],b[1]]);pts.push([b[0],b[3]])});
+ if(!series.some(s=>s.data.length)){c.fillStyle='#999';c.font='14px sans-serif';c.textAlign='center';c.fillText(empty,w/2,h/2);if(!band)return}
+ if(!pts.length)return;
+ let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
+ if(x1===x0)x1=x0+1;const py=(y1-y0)*0.1||1;y0-=py;y1+=py;
+ const L=44,R=12,T=12,B=30,X=x=>L+(x-x0)/(x1-x0)*(w-L-R),Y=y=>h-B-(y-y0)/(y1-y0)*(h-T-B);
+ c.font='11px sans-serif';c.strokeStyle='#eee';c.fillStyle='#888';c.lineWidth=1;
+ for(let i=0;i<=5;i++){const yv=y0+(y1-y0)*i/5,yy=Y(yv);c.beginPath();c.moveTo(L,yy);c.lineTo(w-R,yy);c.stroke();c.textAlign='right';c.fillText(yv.toFixed(1),L-4,yy+4)}
+ for(let i=0;i<=5;i++){const xv=x0+(x1-x0)*i/5;c.textAlign='center';c.fillText(xFmt(xv),X(xv),h-10)}
+ if(band&&band.length){c.fillStyle='rgba(47,158,107,.13)';c.beginPath();band.forEach((b,i)=>i?c.lineTo(X(b[0]),Y(b[3])):c.moveTo(X(b[0]),Y(b[3])));
+  [...band].reverse().forEach(b=>c.lineTo(X(b[0]),Y(b[1])));c.closePath();c.fill();
+  c.setLineDash([5,4]);c.strokeStyle='#2f9e6b';c.beginPath();band.forEach((b,i)=>i?c.lineTo(X(b[0]),Y(b[2])):c.moveTo(X(b[0]),Y(b[2])));c.stroke();c.setLineDash([])}
+ series.forEach(s=>{if(!s.data.length)return;c.strokeStyle=s.color;c.fillStyle=s.color;c.lineWidth=2.2;c.beginPath();
+  s.data.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.stroke();
+  s.data.forEach(p=>{c.beginPath();c.arc(X(p[0]),Y(p[1]),3.5,0,7);c.fill()})});
+ let lx=L+6;c.font='12px sans-serif';c.textAlign='left';series.forEach(s=>{c.fillStyle=s.color;c.fillRect(lx,T,10,10);c.fillStyle='#444';c.fillText(s.name,lx+14,T+9);lx+=c.measureText(s.name).width+30});
+ if(yUnit){c.fillStyle='#888';c.fillText(yUnit,4,T+9)}
+}
+function drawBabyChart(G){
+ const data=G.filter(g=>g.age!=null&&g.age>=0).map(g=>[g.age,g.weight]);
+ const maxX=Math.max(90,...data.map(d=>d[0]),babyAgeDays()||0)+15;const W=WHO[S.baby.sex]||WHO.gai;const band=[];
+ for(let m=0;m<=12;m++){const x=m*30.44;if(x>maxX+31)break;band.push([x,W.l[m],W.m[m],W.h[m]])}
+ chart($('babyChart'),{series:[{name:'Cân nặng của bé (kg)',color:'#e85d8a',data}],band,xFmt:x=>x<60?Math.round(x)+'ng':(x/30.44).toFixed(1)+'th',yUnit:'kg',empty:'Nhập cân nặng để xem biểu đồ'});
+}
+
+/* ===================== MẸ ===================== */
+function habitList(){const out=BASE_HABITS.map(h=>({...h}));
+ S.mom.issues.forEach(id=>{const I=ISSUES.find(x=>x.id===id);if(I)I.habits.forEach((t,i)=>out.push({id:id+'_'+i,t,tag:I.name.split(',')[0]}))});
+ S.mom.customHabits.forEach(h=>out.push({id:h.id,t:h.t,tag:'Của tôi',custom:true}));return out}
+function toggleIssue(id){const a=S.mom.issues;const i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);save()}
+function renderMom(){
+ $('issueChips').innerHTML=ISSUES.map(I=>`<span class="chip ${S.mom.issues.includes(I.id)?'on':''}" onclick="toggleIssue('${I.id}')">${I.icon} ${I.name}</span>`).join('');
+ const sel=ISSUES.filter(I=>S.mom.issues.includes(I.id));
+ $('issuePlans').innerHTML=sel.length?sel.map(I=>`<div class="plan"><h3>${I.icon} ${I.name}</h3>
+   <div class="lbl g">✅ Nên ăn</div><ul>${I.eat.map(x=>'<li>'+x+'</li>').join('')}</ul>
+   <div class="lbl r">⛔ Hạn chế, tránh</div><ul>${I.limit.map(x=>'<li>'+x+'</li>').join('')}</ul>
+   <div class="lbl b">🔁 Thói quen mỗi ngày (đã thêm vào danh sách)</div><ul>${I.habits.map(x=>'<li>'+x+'</li>').join('')}</ul>
+   <div class="lbl o">📌 Theo dõi</div><div>${I.track}</div>
+   <div class="lbl r" style="margin-top:6px">🏥 Đi khám ngay khi</div><div>${I.doctor}</div></div>`).join('')
+  :'<div class="alert blue">👆 Bấm chọn một hoặc nhiều vấn đề phía trên để xem kế hoạch riêng.</div>';
+ if(!$('dailyDate').value)$('dailyDate').value=todayKey();
+ renderDaily();renderMomWeek();
+ // BMI
+ const H=num(S.mom.height),lastW=[...S.momMetrics].filter(m=>m.weight).sort((a,b)=>b.date.localeCompare(a.date))[0];let bmi='';
+ if(H){const h=H/100,lo=(18.5*h*h).toFixed(1),hi=(22.9*h*h).toFixed(1);
+  if(lastW){const b=lastW.weight/(h*h);const cat=b<18.5?['Thiếu cân','warn']:b<23?['Bình thường','ok']:b<25?['Thừa cân','warn']:['Béo phì','bad'];
+   bmi=`<div class="alert ${cat[1]==='ok'?'green':cat[1]==='bad'?'red':'orange'}">BMI hiện tại: <b>${b.toFixed(1)}</b> (${cat[0]}, theo chuẩn người châu Á). Cân nặng hợp lý với chiều cao ${H} cm: <b>${lo}–${hi} kg</b>.${num(S.mom.prePregWeight)?` So với trước khi mang thai: ${(lastW.weight-num(S.mom.prePregWeight)>0?'+':'')}${(lastW.weight-num(S.mom.prePregWeight)).toFixed(1)} kg.`:''}</div>`}
+  else bmi=`<p class="muted">Cân nặng hợp lý với chiều cao ${H} cm: ${lo}–${hi} kg. Hãy nhập cân nặng để tính BMI.</p>`}
+ else bmi='<p class="muted">Nhập chiều cao ở Cài đặt để tính BMI.</p>';
+ $('bmiBox').innerHTML=bmi;
+ if(!$('mDate').value)$('mDate').value=todayKey();
+ const M=[...S.momMetrics].sort((a,b)=>b.date.localeCompare(a.date));
+ const bpBadge=m=>{if(!m.sys)return'';const c=m.sys>=160||m.dia>=110?'bad':m.sys>=140||m.dia>=90?'warn':m.sys>=130||m.dia>=85?'warn':'ok';return`<span class="badge ${c}">${m.sys}/${m.dia}</span>`};
+ const gBadge=m=>{if(!m.glu)return'';const lim=m.gluT==='doi'?[5.6,7.0]:[7.8,11.1];const c=m.glu>=lim[1]?'bad':m.glu>=lim[0]?'warn':'ok';return`<span class="badge ${c}">${m.glu} (${m.gluT==='doi'?'đói':'sau ăn'})</span>`};
+ $('metricTable').innerHTML=M.length?`<table><tr><th>Ngày</th><th>Cân nặng</th><th>Vòng bụng</th><th>Huyết áp</th><th>Đường huyết</th><th>Ghi chú</th><th></th></tr>${M.map(m=>`<tr><td>${fmtD(m.date)}</td><td>${m.weight??''}</td><td>${m.waist??''}</td><td>${bpBadge(m)}</td><td>${gBadge(m)}</td><td>${esc(m.note||'')}</td><td><button class="del" onclick="delMetric('${m.id}')">✕</button></td></tr>`).join('')}</table>
+  <p class="muted">Màu: <span class="badge ok">bình thường</span> <span class="badge warn">cần chú ý</span> <span class="badge bad">nguy hiểm, cần đi khám</span>. Huyết áp mục tiêu dưới 130/85. Đường huyết lúc đói dưới 5,6; 2 giờ sau ăn dưới 7,8 mmol/L.</p>`:'';
+ const wd=[...S.momMetrics].filter(m=>m.weight).sort((a,b)=>a.date.localeCompare(b.date));const base=wd.length?parseD(wd[0].date).getTime():0;
+ const toX=k=>(parseD(k).getTime()-base)/86400000;
+ chart($('momChart'),{series:[{name:'Cân nặng (kg)',color:'#b05ad6',data:wd.map(m=>[toX(m.date),m.weight])}],xFmt:x=>{const d=new Date(base+x*86400000);return pad(d.getDate())+'/'+pad(d.getMonth()+1)},yUnit:'kg',empty:'Nhập cân nặng để xem biểu đồ'});
+ // vận động
+ const wk=S.baby.dob?babyAgeDays()/7:null,shift=S.mom.birthType==='mo'?2:0;
+ $('exerciseBox').innerHTML=(wk!=null?`<p>Bạn đang ở <b>tuần thứ ${Math.floor(wk)}</b> sau sinh.${shift?' Vì <b>sinh mổ</b>, mỗi giai đoạn nên lùi lại khoảng 2–4 tuần so với lịch dưới đây.':''}</p>`:'<p class="muted">Nhập ngày sinh của bé để xác định giai đoạn.</p>')+
+  STAGES.map(s=>`<div class="stage ${wk!=null&&wk-shift>=s.from&&wk-shift<s.to?'now':''}"><b>${s.name}</b>${wk!=null&&wk-shift>=s.from&&wk-shift<s.to?' <span class="badge ok">Giai đoạn hiện tại</span>':''}<ul>${s.items.map(i=>'<li>'+i+'</li>').join('')}</ul></div>`).join('')+
+  '<p class="muted">Ngừng tập và đi khám nếu: ra máu đỏ tươi nhiều hơn, đau ngực, chóng mặt, đau vết mổ, són tiểu tăng lên.</p>';
+ // tinh thần
+ ['q1','q2','q3'].forEach(q=>{if(!$(q).options.length)$(q).innerHTML=FREQ.map((f,i)=>`<option value="${i}">${f}</option>`).join('')});
+ const MC=[...S.moodChecks].sort((a,b)=>b.date.localeCompare(a.date));
+ $('moodTable').innerHTML=MC.length?`<h3>Lịch sử</h3><table><tr><th>Ngày</th><th>Trầm cảm (0–6)</th><th>Lo âu (0–3)</th><th>Kết quả</th></tr>${MC.map(m=>{const r=moodEval(m);return`<tr><td>${fmtD(m.date)}</td><td>${m.q1+m.q2}</td><td>${m.q3}</td><td><span class="badge ${r.cls}">${r.short}</span></td></tr>`}).join('')}</table>`:'';
+}
+function renderDaily(){
+ const k=$('dailyDate').value||todayKey();const d=S.momDaily[k]||{};const items=habitList();
+ const done=items.filter(h=>d.habits&&d.habits[h.id]).length,pct=items.length?Math.round(done/items.length*100):0;
+ $('dailyBox').innerHTML=`
+  <h3>💧 Uống nước (mục tiêu 10 cốc × 250 ml, khoảng 2,5 lít)</h3>
+  <div class="water">${Array.from({length:12},(_,i)=>`<span class="${i<(d.water||0)?'on':''}" onclick="setWater(${i+1})">🥤</span>`).join('')}</div>
+  <div class="grid g2" style="margin-top:6px">
+   <div><label>😴 Tổng giờ ngủ (cộng các giấc)</label><input type="number" step="0.5" value="${d.sleep??''}" onchange="setDaily('sleep',num(this.value))"></div>
+   <div><label>Tâm trạng hôm nay</label><div class="mood">${MOODS.map((m,i)=>`<span class="${d.mood===i+1?'on':''}" onclick="setDaily('mood',${i+1},true)">${m}</span>`).join('')}</div></div>
+  </div>
+  <h3>Danh sách thói quen: ${done}/${items.length} (${pct}%)</h3>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  ${items.map(h=>`<label class="habit ${d.habits&&d.habits[h.id]?'done':''}" style="color:inherit;font-size:15px;margin:0"><input type="checkbox" ${d.habits&&d.habits[h.id]?'checked':''} onchange="toggleHabit('${h.id}',this.checked)"><span>${h.t}${h.tag?`<span class="tag">${esc(h.tag)}</span>`:''}</span>${h.custom?`<button class="del" style="margin-left:auto" onclick="event.preventDefault();delHabit('${h.id}')">✕</button>`:''}</label>`).join('')}
+  <div class="row" style="margin-top:10px"><input id="newHabit" placeholder="Thêm thói quen của riêng bạn, VD: uống thuốc tuyến giáp 6h sáng" style="flex:1;min-width:200px"><button class="btn sm" onclick="addHabit()">+ Thêm</button></div>
+  <h3>Ghi chú trong ngày</h3>
+  <textarea placeholder="Triệu chứng, cảm xúc, số lần đi ngoài, mức độ đau..." onchange="setDaily('note',this.value)">${esc(d.note||'')}</textarea>
+  ${pct===100?'<div class="alert green">🎉 Tuyệt vời! Hôm nay bạn đã hoàn thành tất cả thói quen.</div>':''}`;
+}
+function day(k){k=k||$('dailyDate').value||todayKey();return S.momDaily[k]=S.momDaily[k]||{habits:{}}}
+function setDaily(f,v,re){day()[f]=v;persist();if(re)renderDaily();else if(f!=='note')renderMomWeek()}
+function setWater(n){const d=day();d.water=(d.water===n?n-1:n);persist();renderDaily();renderMomWeek()}
+function addWater(n){const d=day(todayKey());d.water=Math.min(12,(d.water||0)+n);save();toast('💧 '+d.water+' cốc')}
+function toggleHabit(id,on){const d=day();d.habits=d.habits||{};d.habits[id]=on;persist();renderDaily();renderMomWeek()}
+function addHabit(){const t=$('newHabit').value.trim();if(!t)return;S.mom.customHabits.push({id:'c_'+uid(),t});save()}
+function delHabit(id){if(confirm('Xóa thói quen này?')){S.mom.customHabits=S.mom.customHabits.filter(h=>h.id!==id);save()}}
+function renderMomWeek(){const items=habitList();let rows='';
+ for(let i=0;i<7;i++){const k=addDays(todayKey(),-i),d=S.momDaily[k]||{};const done=items.filter(h=>d.habits&&d.habits[h.id]).length;const pct=items.length?Math.round(done/items.length*100):0;
+  rows+=`<tr><td>${fmtD(k)}</td><td><span class="badge ${pct>=80?'ok':pct>=50?'warn':'bad'}">${pct}%</span></td><td>${d.water||0}</td><td>${d.sleep??''}</td><td>${d.mood?MOODS[d.mood-1]:''}</td><td class="muted">${esc((d.note||'').slice(0,60))}</td></tr>`}
+ $('momWeek').innerHTML=`<table><tr><th>Ngày</th><th>Thói quen</th><th>Nước (cốc)</th><th>Ngủ (giờ)</th><th>Tâm trạng</th><th>Ghi chú</th></tr>${rows}</table>`}
+function addMetric(){const m={id:uid(),date:$('mDate').value||todayKey(),weight:num($('mW').value),waist:num($('mWaist').value),sys:num($('mSys').value),dia:num($('mDia').value),glu:num($('mGlu').value),gluT:$('mGluT').value,note:$('mNote').value.trim()};
+ if([m.weight,m.waist,m.sys,m.glu].every(v=>v==null)){toast('Hãy nhập ít nhất 1 chỉ số');return}
+ S.momMetrics.push(m);['mW','mWaist','mSys','mDia','mGlu','mNote'].forEach(i=>$(i).value='');save();toast('Đã lưu ✓');
+ if(m.sys&&(m.sys>=160||(m.dia||0)>=110))alertBox('❤️ Huyết áp <b>'+m.sys+'/'+(m.dia||'?')+'</b> ở mức <b>nguy hiểm</b>. Hãy nghỉ 5 phút rồi đo lại. Nếu vẫn cao, hoặc có đau đầu, nhìn mờ, đau thượng vị: <b>đi cấp cứu ngay</b>.');
+ else if(m.sys&&(m.sys>=140||(m.dia||0)>=90))alertBox('❤️ Huyết áp <b>'+m.sys+'/'+(m.dia||'?')+'</b> cao hơn bình thường. Đo lại sau 15 phút. Nếu vẫn từ 140/90 trở lên, hãy liên hệ bác sĩ trong ngày. Đi cấp cứu nếu có đau đầu, nhìn mờ.');
+ if(m.glu&&((m.gluT==='doi'&&m.glu>=7)||(m.gluT==='sau2h'&&m.glu>=11.1)))alertBox('🍬 Đường huyết <b>'+m.glu+' mmol/L</b> ở mức cao. Hãy đặt lịch khám nội tiết sớm.')}
+function delMetric(id){if(confirm('Xóa dòng này?')){S.momMetrics=S.momMetrics.filter(m=>m.id!==id);save()}}
+function moodEval(m){if(m.q4)return{cls:'bad',short:'Cần hỗ trợ ngay',msg:'<div class="alert red">💗 Cảm ơn bạn đã trả lời thật lòng. Ý nghĩ làm hại bản thân hoặc con là dấu hiệu bạn đang rất cần được giúp đỡ, và <b>đó không phải lỗi của bạn</b>. Hãy <b>nói ngay với chồng hoặc người thân</b>, đừng ở một mình với bé lúc này, và <b>đến cơ sở y tế hoặc gọi 115</b>. Trầm cảm sau sinh chữa được.</div>'};
+ const dep=m.q1+m.q2;if(dep>=3||m.q3>=2)return{cls:'warn',short:'Nên gặp bác sĩ',msg:`<div class="alert orange">Kết quả cho thấy bạn có thể đang gặp ${dep>=3?'<b>dấu hiệu trầm cảm</b>':''}${dep>=3&&m.q3>=2?' và ':''}${m.q3>=2?'<b>lo âu</b>':''} sau sinh. Điều này rất thường gặp (khoảng 1/7 bà mẹ) và có thể điều trị. Hãy chia sẻ với người thân và <b>đặt lịch khám</b> bác sĩ sản khoa hoặc tâm lý trong tuần này. Tiếp tục tự kiểm tra mỗi tuần.</div>`};
+ return{cls:'ok',short:'Ổn định',msg:'<div class="alert green">Tâm trạng của bạn đang ổn. Hãy tiếp tục ngủ bù, ra ngoài trời và nhờ người thân hỗ trợ. Kiểm tra lại vào tuần sau nhé 💗</div>'}}
+function addMood(){const m={date:todayKey(),q1:+$('q1').value,q2:+$('q2').value,q3:+$('q3').value,q4:+$('q4').value};
+ S.moodChecks=S.moodChecks.filter(x=>x.date!==m.date);S.moodChecks.push(m);persist();$('moodResult').innerHTML=moodEval(m).msg;renderMom()}
+
+/* ===================== THỰC ĐƠN ===================== */
+function renderMenu(){
+ $('menuTable').innerHTML=`<table><tr><th>Ngày</th><th>Sáng</th><th>Phụ sáng</th><th>Trưa</th><th>Phụ chiều</th><th>Tối</th></tr>${MENU.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</table>
+  <p class="muted">Bữa đêm: 1 cốc sữa ấm hoặc 1 bát cháo nhỏ. Mỗi lần cho bé bú, mẹ uống 1 cốc nước.</p>`;
+ const sel=ISSUES.filter(I=>S.mom.issues.includes(I.id));
+ $('menuPersonal').innerHTML=sel.length?sel.map(I=>`<div class="plan"><h3>${I.icon} ${I.name}</h3><div class="lbl g">Ưu tiên thêm vào thực đơn</div><ul>${I.eat.map(x=>'<li>'+x+'</li>').join('')}</ul><div class="lbl r">Bớt hoặc thay thế</div><ul>${I.limit.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`).join('')
+  :'<div class="alert blue">Chưa chọn vấn đề sức khỏe nào. Vào tab 💗 Mẹ để chọn, thực đơn sẽ có lưu ý riêng cho bạn.</div>';
+}
+
+/* ===================== CÀI ĐẶT ===================== */
+function renderSettings(){const b=S.baby,m=S.mom;
+ $('bName').value=b.name;$('bDob').value=b.dob;$('bSex').value=b.sex;$('bBW').value=b.birthWeight;$('bBL').value=b.birthLength;$('bFeed').value=b.feed||'me';
+ $('mName').value=m.name;$('mBirth').value=m.birthType;$('mYear').value=m.year;$('mH').value=m.height;$('mPre').value=m.prePregWeight;$('mMed').value=m.med}
+function saveProfile(){Object.assign(S.baby,{name:$('bName').value.trim(),dob:$('bDob').value,sex:$('bSex').value,birthWeight:$('bBW').value,birthLength:$('bBL').value,feed:$('bFeed').value});
+ Object.assign(S.mom,{name:$('mName').value.trim(),birthType:$('mBirth').value,year:$('mYear').value,height:$('mH').value,prePregWeight:$('mPre').value,med:$('mMed').value.trim()});
+ if(S.mom.birthType==='mo'&&!S.mom.issues.includes('vet_mo')&&babyAgeDays()!=null&&babyAgeDays()<84)S.mom.issues.push('vet_mo');
+ save();toast('Đã lưu thông tin ✓')}
+const PHONES=[['bs_nhi','Bác sĩ nhi / phòng khám'],['bs_san','Bác sĩ sản'],['tiem','Cơ sở tiêm chủng'],['nguoi_than','Người thân gần nhà']];
+function renderPhones(){const p=S.mom.phones||{};$('phoneBox').innerHTML=`<div><label>Cấp cứu</label><input value="115" disabled></div>`+PHONES.map(([k,n])=>`<div><label>${n}</label><input id="ph_${k}" value="${esc(p[k]||'')}"></div>`).join('')}
+function savePhones(){S.mom.phones={};PHONES.forEach(([k])=>S.mom.phones[k]=$('ph_'+k).value.trim());save();toast('Đã lưu ✓')}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportJSON(){download('so-me-va-be_'+todayKey()+'.json',JSON.stringify(S,null,1),'application/json');toast('Đã tải file sao lưu')}
+function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.baby||!d.mom)throw 0;
+ if(confirm('Khôi phục sẽ GHI ĐÈ dữ liệu hiện tại. Tiếp tục?')){localStorage.setItem(KEY,JSON.stringify(d));S=load();render();toast('Đã khôi phục ✓')}}catch(e){alert('File không hợp lệ')}inp.value=''};r.readAsText(f)}
+function exportCSV(kind){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let rows;
+ if(kind==='baby')rows=[['Ngày','Giờ','Hoạt động','Chi tiết','Ghi chú']].concat([...S.logs].sort((a,b)=>a.t.localeCompare(b.t)).map(x=>[fmtD(x.t),fmtT(x.t),LOGTYPES[x.type].name,logDesc(x),x.note]));
+ else rows=[['Ngày','Cân nặng','Vòng bụng','HA tâm thu','HA tâm trương','Đường huyết','Thời điểm đo','Ghi chú']].concat([...S.momMetrics].sort((a,b)=>a.date.localeCompare(b.date)).map(m=>[fmtD(m.date),m.weight,m.waist,m.sys,m.dia,m.glu,m.glu?(m.gluT==='doi'?'Lúc đói':'2h sau ăn'):'',m.note]));
+ download((kind==='baby'?'nhat-ky-be_':'chi-so-me_')+todayKey()+'.csv','﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')}
+function resetAll(){if(confirm('Xóa TOÀN BỘ dữ liệu? Nên sao lưu trước.')&&confirm('Chắc chắn xóa? Không thể hoàn tác.')){localStorage.removeItem(KEY);S=load();render();toast('Đã xóa')}}
+
+window.addEventListener('resize',()=>{if(curTab==='baby'||curTab==='mom')render()});
+render();
+</script>
+</body>
+</html>
