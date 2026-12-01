@@ -206,6 +206,22 @@ details summary{cursor:pointer;font-weight:600}
   </div>
 
   <div class="card">
+    <h2>👁️ Bài tập mắt – giảm mỏi khi nhìn màn hình</h2>
+    <p class="muted">Tập 2 lần/ngày (giữa buổi sáng và giữa buổi chiều), khoảng 4 phút mỗi lần. Ngồi thẳng, bỏ kính nếu có. Nếu thấy chóng mặt hay đau mắt thì dừng lại.</p>
+    <div id="eyeBox"></div>
+    <details style="margin-top:10px"><summary>🖥️ Chỉnh màn hình và thói quen (quan trọng hơn cả bài tập)</summary>
+    <ul>
+      <li><b>Quy tắc 20-20-20:</b> cứ 20 phút, nhìn xa 6 m trong 20 giây. Có thể đặt nhắc nhở trên điện thoại.</li>
+      <li><b>Màn hình máy tính</b> cách mắt 50–70 cm (khoảng một cánh tay). Mép trên màn hình ngang hoặc thấp hơn tầm mắt một chút.</li>
+      <li>Độ sáng màn hình bằng độ sáng phòng. Phóng to chữ (Ctrl và dấu +). Bật chế độ ánh sáng ấm (Night Light) vào buổi tối.</li>
+      <li>Không để cửa sổ hay đèn chiếu thẳng vào màn hình hoặc vào mắt. Không dùng điện thoại trong phòng tối khi cho con bú đêm.</li>
+      <li>Khi nhìn màn hình, ta chớp mắt ít hơn khoảng 60%, nên hãy <b>chủ động chớp mắt</b>. Có thể dùng <b>nước mắt nhân tạo không chất bảo quản</b>, an toàn khi mang thai và cho con bú.</li>
+      <li>Nếu mắt khô, rát: buổi tối <b>chườm ấm</b> mí mắt 5–10 phút bằng khăn ấm.</li>
+      <li>Mang thai và cho con bú có thể làm thị lực thay đổi tạm thời. Nếu cần đo kính mới, nên đợi khoảng 2–3 tháng sau sinh rồi đo.</li>
+    </ul></details>
+  </div>
+
+  <div class="card">
     <h2>🚶‍♀️ Lộ trình vận động sau sinh</h2>
     <div id="exerciseBox"></div>
   </div>
@@ -227,6 +243,11 @@ details summary{cursor:pointer;font-weight:600}
 
 <!-- ================= THỰC ĐƠN ================= -->
 <section id="tab-menu" class="tab">
+  <div class="card">
+    <h2>🌸 Thực đơn 30 ngày ở cữ (dành cho mẹ mang gen thalassemia, cho con bú)</h2>
+    <div id="menu30Note"></div>
+    <div class="tbl-wrap" id="menu30"></div>
+  </div>
   <div class="card">
     <h2>🎯 Lưu ý riêng theo vấn đề sức khỏe của mẹ</h2>
     <div id="menuPersonal"></div>
@@ -387,11 +408,11 @@ const ISSUES=[
   habits:['Uống acid folic theo liều bác sĩ chỉ định','Mỗi bữa có 1 phần đạm và 1 bát rau lá xanh đậm','Uống viên sắt <i>chỉ khi</i> bác sĩ kê sau xét nghiệm ferritin'],
   track:'Xét nghiệm <b>công thức máu (Hb) và ferritin</b> trước sinh và 6 tuần sau sinh. Mục tiêu Hb: ≥110 g/L khi mang thai, ≥100 g/L sau sinh (bác sĩ sẽ đặt mục tiêu riêng cho bạn). Xem chi tiết ở mục <b>Kế hoạch máu &amp; tóc của tôi</b> bên dưới.',
   doctor:'Hb dưới 90 g/L, mệt lả, khó thở, tim đập nhanh khi nghỉ, ngất, vàng da, nước tiểu sẫm màu.'},
- {id:'mat_le',icon:'👁️',name:'Mắt lé, lác, nhìn đôi',
+ {id:'mat_le',icon:'👁️',name:'Mắt lé, mỏi mắt do màn hình',
   eat:['Không có thực phẩm nào chữa được lé','Vẫn nên ăn đủ vitamin A (cà rốt, bí đỏ, rau xanh đậm) và omega-3 (cá) để mắt khỏe'],
   limit:['Tự đeo kính hoặc tự tập mắt khi chưa được khám','Nhìn điện thoại liên tục, nhất là khi cho bú đêm trong phòng tối','Dụi mắt'],
-  habits:['Nghỉ mắt theo quy tắc 20-20-20: mỗi 20 phút nhìn xa 6 m trong 20 giây','Ngủ đủ giấc (mắt mỏi làm lé ẩn lộ rõ hơn)','Ghi chú: lúc nào mắt lé rõ hơn, có nhìn đôi không'],
-  track:'<b>Tự kiểm tra tại nhà:</b> chụp ảnh chính diện có bật đèn flash, nhìn thẳng vào máy. Nếu đốm sáng phản chiếu nằm ở <b>giữa đồng tử cả hai mắt</b> thì thường là "lé giả" (chỉ trông như lé). Cuối thai kỳ mặt và mí mắt thường bị phù, làm mắt trông gần nhau hơn; tình trạng này thường hết sau sinh vài tuần. Nếu sau sinh 6–8 tuần vẫn thấy rõ thì đi <b>khám chuyên khoa mắt</b> để đo thị lực, khúc xạ và độ lác. Bài tập mắt (như tập hội tụ) chỉ tập khi bác sĩ chỉ định đúng loại lé.',
+  habits:['Nghỉ mắt theo quy tắc 20-20-20: mỗi 20 phút nhìn xa 6 m trong 20 giây','Ngủ đủ giấc (mắt mỏi làm lé ẩn lộ rõ hơn)','Ghi chú: lúc nào mắt lé rõ hơn, có nhìn đôi không','Tập bài mắt 4 phút (tab Mẹ → Bài tập mắt), 2 lần/ngày'],
+  track:'<b>Tự kiểm tra tại nhà:</b> chụp ảnh chính diện có bật đèn flash, nhìn thẳng vào máy. Nếu đốm sáng phản chiếu nằm ở <b>giữa đồng tử cả hai mắt</b> thì thường là "lé giả" (chỉ trông như lé). Cuối thai kỳ mặt và mí mắt thường bị phù, làm mắt trông gần nhau hơn; tình trạng này thường hết sau sinh vài tuần. Nếu sau sinh 6–8 tuần vẫn thấy rõ thì đi <b>khám chuyên khoa mắt</b> để đo thị lực, khúc xạ và độ lác. Bài tập thư giãn mắt dùng để giảm mỏi mắt, <b>không chữa được lé</b>. Riêng bài tập hội tụ thì chỉ tập khi bác sĩ chỉ định.',
   doctor:'<b>Lé mới xuất hiện hoặc nặng lên</b> khi mang thai hay sau sinh, nhất là kèm <b>nhìn đôi, đau đầu, nhìn mờ, sụp mí</b>: đo huyết áp và <b>đi khám ngay trong ngày</b>.'},
  {id:'thieu_mau',icon:'🩸',name:'Thiếu máu do thiếu sắt (không mang gen thalassemia)',
   eat:['Thịt bò, thịt lợn nạc, lòng đỏ trứng, tôm, cá','Gan lợn hoặc gan gà 1 lần/tuần (50–70 g)','Rau xanh đậm: rau dền, rau ngót, cải bó xôi, súp lơ xanh','Đậu đen, đậu đỏ, đậu lăng, vừng','Ăn kèm quả giàu vitamin C (cam, ổi, kiwi, bưởi) để hấp thu sắt tốt hơn'],
@@ -573,6 +594,52 @@ const SUPPS=[
  ['DHA (omega-3)','200–300 mg/ngày','Hoặc ăn cá béo 2–3 bữa mỗi tuần'],
  ['Vitamin B12','Nếu xét nghiệm thấp hoặc ít ăn thịt, cá','Uống theo đơn'],
  ['Biotin, kẽm (cho tóc)','Chỉ khi thiếu','Vitamin bầu thường đã có kẽm. <b>Ngừng biotin 3 ngày trước khi xét nghiệm máu</b> vì biotin làm sai kết quả tuyến giáp']
+];
+const MENU30_WEEKS=[
+ ['Tuần 1 (ngày 1–7): mềm, ấm, dễ tiêu, lợi sữa','Người sinh mổ: ngày đầu ăn cháo loãng và uống nước theo hướng dẫn của bác sĩ, sau đó ăn theo bảng này.'],
+ ['Tuần 2 (ngày 8–14): tăng đạm và folate để tạo máu','Thêm cá, thịt bò, trứng và rau lá xanh đậm.'],
+ ['Tuần 3 (ngày 15–21): đủ canxi, chống táo bón (vì đang uống sắt)','Ăn gạo lứt xen kẽ, nhiều rau, uống 2–3 cốc sữa hoặc sữa chua mỗi ngày.'],
+ ['Tuần 4 (ngày 22–30): ăn chung mâm với cả nhà','Trở lại thực đơn gia đình, chỉ cần nêm nhạt hơn.']
+];
+const MENU30=[
+ ['Cháo thịt bằm rau ngót','Cơm mềm, thịt nạc rim nhạt, canh rau ngót','Cháo gà nấm hương, cải ngọt luộc','Sữa ấm, chuối chín'],
+ ['Cháo yến mạch trứng','Cơm, cá chép hấp gừng, canh bí đỏ thịt bằm','Súp gà ngô non','Sữa chua, đu đủ chín'],
+ ['Cháo móng giò đu đủ xanh','Cơm, trứng hấp thịt, canh cải ngọt','Miến gà, rau luộc','Sữa ấm, nước cam'],
+ ['Cháo cá chép','Cơm, gà luộc xé, canh mồng tơi thịt bằm','Cháo thịt bò cà rốt','Chè vừng đen, chuối'],
+ ['Súp bí đỏ thịt bằm, bánh mì mềm','Cơm, bò xào súp lơ xanh (xào mềm), canh rau dền','Cháo tôm bí đỏ','Sữa chua, thanh long'],
+ ['Cháo gà hạt sen','Cơm, cá basa kho nhạt, canh bầu nấu tôm','Bún thịt nạc nấu rau cải','Sữa ấm, khoai lang'],
+ ['Cháo thịt bằm cải bó xôi','Cơm, móng giò hầm đu đủ xanh, su su luộc','Phở gà','Sữa chua, đu đủ'],
+ ['Phở bò','Cơm, cá hồi sốt cà chua, canh rau ngót, đậu phụ luộc','Cơm, gà rang gừng, canh súp lơ xanh','Sữa, 3–4 hạt óc chó'],
+ ['Bún mọc','Cơm, bò xào măng tây, canh cải bó xôi','Cơm, trứng chưng, canh nghêu nấu bí xanh','Sữa chua, cam'],
+ ['Cháo yến mạch thịt bằm, 1 quả trứng','Cơm, tôm rim nhạt, canh rau dền, đậu bắp luộc','Cơm, cá diêu hồng hấp, canh cải ngọt','Chè đậu đỏ ít đường'],
+ ['Bánh mì trứng ốp, 1 cốc sữa','Cơm, gan gà xào hành tây (1 lần/tuần), canh bí xanh','Cơm, đậu phụ nhồi thịt, canh rau ngót','Sữa, chuối'],
+ ['Miến lươn','Cơm, thịt kho trứng (nhạt), canh cua mồng tơi','Cơm, cá basa sốt cà chua, súp lơ xanh luộc','Sữa chua, ổi'],
+ ['Cháo nghêu gừng','Cơm, bò hầm cà rốt, canh cải bó xôi','Cơm, gà luộc, canh bí đỏ','Sinh tố bơ ít đường'],
+ ['Bún bò (ít cay)','Cơm, móng giò hầm đu đủ xanh, rau lang luộc','Cơm, cá hồi áp chảo, canh cải cúc','Chè vừng đen'],
+ ['Yến mạch nấu sữa với chuối','Cơm gạo lứt, cá nục kho nhạt, canh rau đay mồng tơi','Cơm, bò xào cần tây, canh bí đỏ','Sữa chua, thanh long'],
+ ['Phở gà','Cơm, tôm hấp, canh cải ngọt, đậu phụ sốt cà chua','Cơm, thịt nạc rim, canh rau ngót','Khoai lang, sữa'],
+ ['Bánh cuốn trứng','Cơm, cá trắm kho riềng nhạt, canh rau dền','Cơm, gà hầm nấm, súp lơ xanh luộc','Đu đủ, sữa'],
+ ['Cháo cá hồi bí đỏ','Cơm, bò xào hành tây cà chua, canh mồng tơi','Cơm, trứng đúc thịt, canh cải bó xôi','Chè đậu đen'],
+ ['Bún cá','Cơm gạo lứt, thịt lợn luộc, canh cua rau đay','Cơm, cá basa hấp, đậu cô ve xào','Sữa chua, kiwi'],
+ ['Miến gà','Cơm, gan lợn xào (1 lần/tuần), canh bí xanh','Cơm, đậu phụ non sốt nấm, canh rau ngót thịt bằm','Sữa, 1 nắm hạt'],
+ ['Bánh mì kẹp trứng, 1 cốc sữa','Cơm, móng giò hầm đu đủ xanh, cải luộc','Cơm, tôm rim, canh khoai sọ','Sinh tố chuối bơ'],
+ ['Phở bò','Cơm, cá hồi sốt cam, canh súp lơ xanh','Cơm, gà rang gừng, canh mướp mồng tơi','Sữa chua, ổi'],
+ ['Cháo yến mạch thịt bằm','Cơm, bò hầm khoai tây, canh rau ngót','Cơm, cá rô kho nhạt, rau lang luộc','Chè vừng đen'],
+ ['Bún riêu (ít mắm)','Cơm, tôm xào súp lơ, canh bí đỏ','Cơm, thịt nạc rim, canh cải bó xôi','Sữa, chuối'],
+ ['Bánh mì trứng, 1 cốc sữa','Cơm gạo lứt, cá nục sốt cà chua, canh rau dền','Cơm, đậu phụ nhồi thịt, canh bầu nấu tôm','Sữa chua, thanh long'],
+ ['Miến lươn','Cơm, bò xào măng tây, canh mồng tơi','Cơm, cá diêu hồng hấp, cải chíp luộc','Khoai lang, sữa'],
+ ['Cháo gà','Cơm, gan gà xào hành (1 lần/tuần), canh rau ngót','Cơm, trứng hấp thịt, canh bí xanh','Đu đủ chín'],
+ ['Phở gà','Cơm, móng giò hầm đu đủ xanh, đậu cô ve luộc','Cơm, cá hồi áp chảo, canh cải ngọt','Chè đậu đỏ'],
+ ['Bún mọc','Cơm, nghêu hấp gừng sả, canh bí đỏ thịt bằm','Cơm, gà luộc, canh súp lơ xanh','Sữa, 3–4 hạt óc chó'],
+ ['Xôi lạc (ít), 1 quả trứng luộc','Cơm, bò kho cà rốt (nhạt), canh rau ngót','Cơm, cá basa kho nhạt, canh cải bó xôi','Sinh tố bơ']
+];
+const EYE=[
+ ['😌 Chớp mắt chủ động',30,'Chớp thật chậm: nhắm hẳn mi mắt, giữ 2 giây, rồi mở ra. Làm khoảng 10 lần.'],
+ ['🙌 Úp lòng bàn tay',45,'Xoa hai lòng bàn tay cho ấm, úp nhẹ lên hai mắt (không ấn vào nhãn cầu). Hít thở chậm, thả lỏng.'],
+ ['👍 Nhìn gần, nhìn xa',60,'Giơ ngón cái cách mắt 25 cm, nhìn 5 giây. Sau đó nhìn một vật ở xa trên 6 m (qua cửa sổ) trong 5 giây. Lặp lại.'],
+ ['↕️ Đưa mắt lên xuống, trái phải',40,'Giữ đầu yên. Đưa mắt nhìn lên cao rồi xuống thấp 5 lần, sau đó nhìn sang trái rồi sang phải 5 lần. Làm chậm.'],
+ ['∞ Vẽ số 8 nằm ngang',30,'Tưởng tượng một số 8 nằm ngang to trên tường, cách khoảng 3 m. Đưa mắt chạy theo nét số 8, 15 giây đổi chiều.'],
+ ['🌬️ Nhắm mắt và thở',30,'Nhắm mắt, hít vào 4 giây, thở ra 6 giây. Thả lỏng trán và vùng quanh mắt.']
 ];
 const isPreg=()=>!S.baby.dob&&!!S.mom.dueDate;
 const gestDays=()=>S.mom.dueDate?280-daysBetween(todayKey(),S.mom.dueDate):null;
@@ -799,10 +866,27 @@ function renderMyPlan(){const show=['thalassemia','thieu_mau','rung_toc'].some(i
   <li>Xoa bóp da đầu bằng đầu ngón tay 4–5 phút mỗi ngày.</li>
   <li>Buộc tóc lỏng, không đội mũ chật. Hạn chế sấy nóng, uốn, ép, nhuộm khi mang thai và cho con bú.</li>
   <li><b>Thuốc mọc tóc (minoxidil) không dùng khi mang thai.</b> Khi đang cho con bú, phải hỏi bác sĩ trước.</li>
-  <li>Tóc thưa do thiếu máu sẽ cải thiện dần trong <b>3–6 tháng</b> khi chỉ số máu ổn định. Hãy kiên trì.</li></ul>`}
+  <li>Tóc thưa do thiếu máu sẽ cải thiện dần trong <b>3–6 tháng</b> khi chỉ số máu ổn định. Hãy kiên trì.</li></ul>
+  <div class="grid g2"><div class="plan" style="border-color:var(--green)"><div class="lbl g">✅ Thành phần nên tìm trên nhãn</div><ul><li>Caffeine (trong dầu gội)</li><li>Niacinamide, panthenol (B5), kẽm</li><li>Peptide: Redensyl, Capixyl, Procapil</li><li>Tinh dầu hương thảo (rosemary) hoặc bưởi, <b>đã pha loãng</b></li><li>Keratin, protein thủy phân (giúp sợi tóc chắc hơn)</li></ul></div>
+  <div class="plan" style="border-color:var(--red)"><div class="lbl r">⛔ Tránh khi mang thai hoặc cho con bú</div><ul><li>Minoxidil, finasteride, spironolactone</li><li>Kẹo dẻo hay viên "Hair, Skin, Nails" khi đang uống vitamin bầu và sắt (dễ thừa sắt, vitamin A; biotin làm sai kết quả xét nghiệm)</li><li>Tinh dầu nguyên chất chưa pha loãng</li><li>Uốn, ép, duỗi, nhuộm bằng hóa chất mạnh</li></ul></div></div>
+  <p class="muted">💡 Thử sản phẩm mới trên một vùng da nhỏ sau tai trước 24 giờ. Dùng đều đặn ít nhất <b>3 tháng</b> mới đánh giá được hiệu quả.</p>`}
+let eyeRun=null;
+function renderEye(){const b=$('eyeBox');if(!b)return;
+ if(!eyeRun){const d=(S.momDaily[todayKey()]||{}).eyeCount||0;
+  b.innerHTML=`<button class="btn green" onclick="startEye()">▶️ Bắt đầu bài tập (khoảng 4 phút)</button> <span class="muted">Hôm nay đã tập: <b>${d}</b>/2 lần</span>
+  <ol style="margin-top:8px">${EYE.map(e=>`<li><b>${e[0]}</b> (${e[1]} giây): ${e[2]}</li>`).join('')}</ol>`;return}
+ const e=EYE[eyeRun.i],left=Math.max(0,Math.ceil((eyeRun.end-Date.now())/1000));
+ b.innerHTML=`<div class="timer" style="background:var(--blue);padding:20px"><div style="font-size:13px;opacity:.9">Bước ${eyeRun.i+1}/${EYE.length}</div><div style="font-size:22px;margin:4px 0">${e[0]}</div><div style="font-weight:400">${e[2]}</div><div style="font-size:36px;margin-top:6px">${left}s</div></div>
+  <div class="row" style="margin-top:8px"><button class="btn sec sm" onclick="nextEye()">Bỏ qua bước này →</button><button class="btn sec sm" onclick="stopEye()">Dừng</button></div>`}
+function startEye(){eyeRun={i:0,end:Date.now()+EYE[0][1]*1000};eyeRun.h=setInterval(()=>{if(Date.now()>=eyeRun.end)nextEye();else renderEye()},500);renderEye()}
+function nextEye(){eyeRun.i++;if(eyeRun.i>=EYE.length){finishEye();return}eyeRun.end=Date.now()+EYE[eyeRun.i][1]*1000;renderEye()}
+function stopEye(){if(eyeRun)clearInterval(eyeRun.h);eyeRun=null;renderEye()}
+function finishEye(){clearInterval(eyeRun.h);eyeRun=null;const d=day(todayKey());d.eyeCount=(d.eyeCount||0)+1;
+ if(S.mom.issues.includes('mat_le')&&d.eyeCount>=2){d.habits=d.habits||{};d.habits['mat_le_3']=true}
+ persist();renderMom();toast('👁️ Hoàn thành bài tập mắt! Hôm nay: '+d.eyeCount+' lần')}
 function roadmapIdx(){const d=babyAgeDays();return d<4?1:d<42?2:d<90?3:d<180?4:5}
 function renderMom(){
- renderMyPlan();
+ renderMyPlan();if(!eyeRun)renderEye();
  $('issueChips').innerHTML=ISSUES.map(I=>`<span class="chip ${S.mom.issues.includes(I.id)?'on':''}" onclick="toggleIssue('${I.id}')">${I.icon} ${I.name}</span>`).join('');
  const sel=ISSUES.filter(I=>S.mom.issues.includes(I.id));
  $('issuePlans').innerHTML=sel.length?sel.map(I=>`<div class="plan"><h3>${I.icon} ${I.name}</h3>
@@ -886,6 +970,17 @@ function addMood(){const m={date:todayKey(),q1:+$('q1').value,q2:+$('q2').value,
 
 /* ===================== THỰC ĐƠN ===================== */
 function renderMenu(){
+ const cur=S.baby.dob?babyAgeDays()+1:null;
+ $('menu30Note').innerHTML=`<ul class="muted" style="margin-top:0">
+  <li>Bữa phụ ghi trong bảng ăn vào giữa buổi sáng hoặc chiều. Thêm <b>1 cốc sữa ấm trước khi ngủ</b>. Mỗi lần cho bú, uống 1 cốc nước. Tổng 2,5–3 lít nước/ngày.</li>
+  <li>Uống <b>viên sắt cách bữa có sữa, trà, cà phê 2 giờ</b>. Uống canxi sau bữa trưa.</li>
+  <li>Gan chỉ ăn <b>1 lần/tuần</b> (gan rất nhiều vitamin A, ăn nhiều không tốt).</li>
+  <li>Không cần kiêng rau, tôm, cá, thịt bò hay đồ nếp. Chỉ cần nấu chín kỹ, nêm nhạt và ăn ấm.</li>
+  ${cur&&cur<=30?`<li>📍 Hôm nay là <b>ngày thứ ${cur}</b> sau sinh. Dòng của hôm nay được tô xanh.</li>`:isPreg()?'<li>📍 Bé chào đời rồi thì nhập ngày sinh ở ⚙️ Cài đặt, bảng sẽ tô xanh dòng của ngày hôm đó.</li>':''}</ul>`;
+ let h='<table><tr><th>Ngày</th><th>Sáng</th><th>Trưa</th><th>Tối</th><th>Bữa phụ</th></tr>';
+ MENU30.forEach((r,i)=>{if(i%7===0&&i<28){const w=MENU30_WEEKS[i/7];h+=`<tr><td colspan="5" style="background:var(--pink-l)"><b>${w[0]}</b><br><span class="muted">${w[1]}</span></td></tr>`}
+  h+=`<tr ${cur===i+1?'style="background:var(--green-l)"':''}><td><b>${i+1}</b></td>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`});
+ $('menu30').innerHTML=h+'</table>';
  $('menuTable').innerHTML=`<table><tr><th>Ngày</th><th>Sáng</th><th>Phụ sáng</th><th>Trưa</th><th>Phụ chiều</th><th>Tối</th></tr>${MENU.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</table>
   <p class="muted">Bữa đêm: 1 cốc sữa ấm hoặc 1 bát cháo nhỏ. Mỗi lần cho bé bú, mẹ uống 1 cốc nước.</p>
   ${isPreg()?'<div class="alert blue">🤰 Thực đơn này dùng được ngay từ bây giờ, trong 3 tháng cuối thai kỳ. Chia thành 5–6 bữa nhỏ để đỡ đầy bụng và ợ nóng. Tránh đồ sống, tái (gỏi, sushi, trứng lòng đào) và pate.</div>':''}`;
