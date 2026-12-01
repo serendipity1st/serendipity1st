@@ -105,7 +105,8 @@ details summary{cursor:pointer;font-weight:600}
 <!-- ================= HÔM NAY ================= -->
 <section id="tab-today" class="tab active">
   <div id="setupHint"></div>
-  <div class="card">
+  <div id="pregBox"></div>
+  <div class="card babyOnly">
     <h2>👶 Ghi nhanh cho bé</h2>
     <div class="quick">
       <button onclick="openLog('bu_me',{side:'Trái'})"><span>🤱</span>Bú mẹ trái</button>
@@ -119,7 +120,7 @@ details summary{cursor:pointer;font-weight:600}
     </div>
     <div id="timerBox"></div>
   </div>
-  <div class="card">
+  <div class="card babyOnly">
     <h2>📊 Hôm nay của bé</h2>
     <div class="grid g3" id="todayStats"></div>
     <p class="muted" id="todayHint"></p>
@@ -128,7 +129,7 @@ details summary{cursor:pointer;font-weight:600}
     <h2>💗 Hôm nay của mẹ</h2>
     <div id="todayMom"></div>
   </div>
-  <div class="card">
+  <div class="card babyOnly">
     <h2>📝 Nhật ký hôm nay</h2>
     <div id="todayLog"></div>
   </div>
@@ -136,6 +137,7 @@ details summary{cursor:pointer;font-weight:600}
 
 <!-- ================= BÉ ================= -->
 <section id="tab-baby" class="tab">
+  <div id="babyPregNote"></div>
   <div class="card">
     <h2>📅 7 ngày gần nhất</h2>
     <div class="tbl-wrap" id="babyWeek"></div>
@@ -167,6 +169,11 @@ details summary{cursor:pointer;font-weight:600}
     <p class="muted">Chọn các vấn đề bạn đang gặp. Sổ sẽ tạo kế hoạch ăn uống và sinh hoạt riêng, đồng thời tự thêm thói quen vào danh sách mỗi ngày.</p>
     <div id="issueChips"></div>
     <div id="issuePlans"></div>
+  </div>
+
+  <div class="card" id="myPlanCard">
+    <h2>🩸 Kế hoạch máu &amp; tóc của tôi</h2>
+    <div id="myPlan"></div>
   </div>
 
   <div class="card">
@@ -256,6 +263,17 @@ details summary{cursor:pointer;font-weight:600}
     </ul>
   </div>
   <div class="card">
+    <h2>🤰 Mẹ bầu (trước khi sinh)</h2>
+    <ul>
+      <li>Ra máu âm đạo, <b>rỉ nước hoặc vỡ ối</b> (nước trong, xanh hoặc có mùi).</li>
+      <li><b>Thai máy ít đi rõ rệt</b>, hoặc đếm không đủ 10 cử động trong 2 giờ.</li>
+      <li>Đau bụng từng cơn đều, khoảng 5 phút/lần, kéo dài trên 1 giờ (với người sinh con so). Hoặc đau bụng liên tục, bụng cứng như gỗ.</li>
+      <li><b>Đau đầu dữ dội, nhìn mờ, nhìn đôi, mắt lé mới xuất hiện</b>, phù mặt và tay, huyết áp từ 140/90 trở lên.</li>
+      <li>Sốt, ngứa nhiều ở lòng bàn tay và bàn chân (nhất là về đêm), khó thở, đau ngực.</li>
+      <li>Chóng mặt, mệt lả, tim đập nhanh, da rất nhợt. Với người mang gen thalassemia, đây có thể là dấu hiệu thiếu máu nặng.</li>
+    </ul>
+  </div>
+  <div class="card">
     <h2>🤱 Mẹ (6 tuần đầu sau sinh)</h2>
     <ul>
       <li>Ra máu nhiều, ướt đẫm 1 băng vệ sinh trong vòng 1 giờ, hoặc ra máu cục to hơn quả trứng.</li>
@@ -295,7 +313,8 @@ details summary{cursor:pointer;font-weight:600}
       <div><label>Năm sinh của mẹ</label><input type="number" id="mYear" placeholder="VD: 1994"></div>
       <div><label>Chiều cao (cm)</label><input type="number" id="mH"></div>
       <div><label>Cân nặng trước khi mang thai (kg)</label><input type="number" step="0.1" id="mPre"></div>
-      <div><label>Bệnh nền / thuốc đang dùng</label><input id="mMed" placeholder="VD: viên sắt, thuốc huyết áp..."></div>
+      <div><label>Bệnh nền / thuốc đang dùng</label><input id="mMed" placeholder="VD: acid folic, vitamin bầu..."></div>
+      <div><label>🤰 Ngày dự sinh (nếu chưa sinh)</label><input type="date" id="mDue"></div>
     </div>
     <div class="row" style="margin-top:12px"><button class="btn" onclick="saveProfile()">💾 Lưu thông tin</button></div>
   </div>
@@ -313,7 +332,7 @@ details summary{cursor:pointer;font-weight:600}
   <div class="card">
     <h2>📖 Hướng dẫn nhanh</h2>
     <ol>
-      <li><b>Lần đầu:</b> nhập thông tin bé và mẹ ở trang này, sau đó bấm Lưu.</li>
+      <li><b>Lần đầu:</b> nhập thông tin mẹ và <b>ngày dự sinh</b>, sau đó bấm Lưu. Khi <b>bé chào đời</b>, nhập ngày sinh và cân nặng của bé. Lúc đó các mục theo dõi bé sẽ tự bật lên.</li>
       <li><b>Mỗi lần bé bú, thay tã hoặc ngủ:</b> vào tab 🏠 Hôm nay và bấm nút tương ứng. Có thể sửa giờ nếu ghi bù.</li>
       <li><b>Mẹ:</b> vào tab 💗 Mẹ, chọn vấn đề sức khỏe, rồi mỗi tối tích các thói quen đã làm được.</li>
       <li><b>Mỗi tuần:</b> cân bé và mẹ, làm bài tự kiểm tra tinh thần, rồi sao lưu dữ liệu.</li>
@@ -331,8 +350,8 @@ details summary{cursor:pointer;font-weight:600}
 /* ===================== DỮ LIỆU ===================== */
 const KEY='so_me_va_be_v1';
 const DEF={baby:{name:'',dob:'',sex:'gai',birthWeight:'',birthLength:'',feed:'me'},
-  mom:{name:'',birthType:'thuong',year:'',height:'',prePregWeight:'',med:'',issues:[],customHabits:[],phones:{}},
-  logs:[],growth:[],vaccines:{},momDaily:{},momMetrics:[],moodChecks:[],timer:null};
+  mom:{name:'',birthType:'thuong',year:'',height:'',prePregWeight:'',med:'',dueDate:'',issues:['thalassemia','rung_toc','mat_le'],customHabits:[],phones:{},tests:{},prep:{}},
+  logs:[],growth:[],vaccines:{},momDaily:{},momMetrics:[],moodChecks:[],timer:null,kick:null,kickLogs:[]};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return clone(DEF);
   const s=Object.assign(clone(DEF),d);s.baby=Object.assign(clone(DEF.baby),d.baby||{});s.mom=Object.assign(clone(DEF.mom),d.mom||{});return s}catch(e){return clone(DEF)}}
@@ -362,7 +381,19 @@ function ageText(days){if(days==null)return'';if(days<0)return'chưa sinh';
 
 /* ===================== NỘI DUNG CHUYÊN MÔN ===================== */
 const ISSUES=[
- {id:'thieu_mau',icon:'🩸',name:'Thiếu máu, hay chóng mặt',
+ {id:'thalassemia',icon:'🧬',name:'Mang gen thalassemia (tan máu bẩm sinh), thiếu máu',
+  eat:['Đạm chất lượng mỗi bữa (thịt nạc, cá, trứng, sữa, đậu phụ) để cơ thể tạo máu','<b>Giàu folate:</b> rau lá xanh đậm (cải bó xôi, rau ngót, súp lơ xanh, măng tây), đậu, cam, bơ','<b>Giàu B12:</b> cá, trứng, sữa, thịt, nghêu, sò','Sắt <b>từ thức ăn</b> ăn bình thường là được (thịt bò 2–3 bữa/tuần, gan 1 lần/tuần)'],
+  limit:['<b>Không tự uống viên sắt hay "thuốc bổ máu" có sắt khi chưa xét nghiệm ferritin.</b> Thiếu máu do mang gen thường không phải do thiếu sắt. Uống thừa sắt sẽ tích lại, gây hại cho gan và tim','Thực phẩm chức năng "bổ máu" không rõ thành phần','Rượu bia (hại gan)'],
+  habits:['Uống acid folic theo liều bác sĩ chỉ định','Mỗi bữa có 1 phần đạm và 1 bát rau lá xanh đậm','Uống viên sắt <i>chỉ khi</i> bác sĩ kê sau xét nghiệm ferritin'],
+  track:'Xét nghiệm <b>công thức máu (Hb) và ferritin</b> trước sinh và 6 tuần sau sinh. Mục tiêu Hb: ≥110 g/L khi mang thai, ≥100 g/L sau sinh (bác sĩ sẽ đặt mục tiêu riêng cho bạn). Xem chi tiết ở mục <b>Kế hoạch máu &amp; tóc của tôi</b> bên dưới.',
+  doctor:'Hb dưới 90 g/L, mệt lả, khó thở, tim đập nhanh khi nghỉ, ngất, vàng da, nước tiểu sẫm màu.'},
+ {id:'mat_le',icon:'👁️',name:'Mắt lé, lác, nhìn đôi',
+  eat:['Không có thực phẩm nào chữa được lé','Vẫn nên ăn đủ vitamin A (cà rốt, bí đỏ, rau xanh đậm) và omega-3 (cá) để mắt khỏe'],
+  limit:['Tự đeo kính hoặc tự tập mắt khi chưa được khám','Nhìn điện thoại liên tục, nhất là khi cho bú đêm trong phòng tối','Dụi mắt'],
+  habits:['Nghỉ mắt theo quy tắc 20-20-20: mỗi 20 phút nhìn xa 6 m trong 20 giây','Ngủ đủ giấc (mắt mỏi làm lé ẩn lộ rõ hơn)','Ghi chú: lúc nào mắt lé rõ hơn, có nhìn đôi không'],
+  track:'Đi <b>khám chuyên khoa mắt</b> để đo thị lực, khúc xạ và độ lác. Bài tập mắt (như tập hội tụ) chỉ tập khi bác sĩ chỉ định đúng loại lé.',
+  doctor:'<b>Lé mới xuất hiện hoặc nặng lên</b> khi mang thai hay sau sinh, nhất là kèm <b>nhìn đôi, đau đầu, nhìn mờ, sụp mí</b>: đo huyết áp và <b>đi khám ngay trong ngày</b>.'},
+ {id:'thieu_mau',icon:'🩸',name:'Thiếu máu do thiếu sắt (không mang gen thalassemia)',
   eat:['Thịt bò, thịt lợn nạc, lòng đỏ trứng, tôm, cá','Gan lợn hoặc gan gà 1 lần/tuần (50–70 g)','Rau xanh đậm: rau dền, rau ngót, cải bó xôi, súp lơ xanh','Đậu đen, đậu đỏ, đậu lăng, vừng','Ăn kèm quả giàu vitamin C (cam, ổi, kiwi, bưởi) để hấp thu sắt tốt hơn'],
   limit:['Trà, cà phê trong vòng 1 giờ trước và sau bữa ăn (cản hấp thu sắt)','Uống viên sắt cùng lúc với sữa hoặc viên canxi (nên cách nhau 2 giờ)'],
   habits:['Uống viên sắt theo chỉ định, kèm nước cam (không uống với sữa)','Có ít nhất 1 món giàu sắt trong bữa trưa hoặc tối'],
@@ -503,6 +534,49 @@ const STOOL=['Vàng (bình thường)','Xanh lá','Nâu','Đen – phân su (3 n
 const FREQ=['Không lần nào','Vài ngày','Hơn nửa số ngày','Gần như mỗi ngày'];
 const MOODS=['😢','🙁','😐','🙂','😄'];
 
+const PREP=[
+ ['giay','Giấy tờ: CCCD, thẻ BHYT, sổ khám thai, các kết quả xét nghiệm (kể cả kết quả thalassemia và nhóm máu)'],
+ ['bs_thal','Báo bác sĩ sản: <b>tôi mang gen thalassemia</b>, Hb gần nhất là bao nhiêu. Hỏi về phương án dự phòng nếu mất máu khi sinh'],
+ ['chong','Chồng đã xét nghiệm gen thalassemia chưa? Nếu cả hai cùng mang gen, hỏi bác sĩ cách kiểm tra cho bé sau sinh'],
+ ['mat','Kể với bác sĩ về tình trạng mắt lé: xuất hiện từ khi nào, có nhìn đôi không'],
+ ['do_me','Đồ cho mẹ: băng vệ sinh sau sinh, quần lót dùng một lần, áo cho con bú, dép, khăn, bình nước có ống hút'],
+ ['do_be','Đồ cho bé: 4–5 bộ quần áo, mũ, bao tay chân, tã sơ sinh, khăn sữa, chăn ủ'],
+ ['phone','Lưu số điện thoại bác sĩ, bệnh viện, người hỗ trợ (tab 🚨 Khi nào đi viện)'],
+ ['hotro','Phân công người nấu ăn và người trông bé đêm trong 6 tuần đầu'],
+ ['sua','Tìm hiểu trước: da kề da và cho bé bú trong 1 giờ đầu sau sinh']
+];
+const TESTS=[
+ ['cbc','Công thức máu (Hb, MCV, MCH)','Trước sinh và 6 tuần sau sinh'],
+ ['ferritin','Ferritin (lượng sắt dự trữ)','<b>Bắt buộc</b> trước khi uống sắt'],
+ ['dien_di','Điện di huyết sắc tố, xét nghiệm gen','Để biết mình mang gen alpha hay beta (nếu chưa làm)'],
+ ['chong','Chồng xét nghiệm thalassemia','Để biết nguy cơ cho bé'],
+ ['b12','Vitamin B12 và folate','Nếu thiếu máu nặng hơn mức thường gặp ở người mang gen'],
+ ['tsh','Tuyến giáp (TSH)','Nếu rụng tóc nhiều, mệt kéo dài sau sinh'],
+ ['vitd','Vitamin D','Liên quan đến rụng tóc và xương'],
+ ['mat','Khám chuyên khoa mắt','Đo thị lực, khúc xạ, độ lác'],
+ ['be','Sàng lọc sơ sinh cho bé','Hỏi về sàng lọc thalassemia nếu bố cũng mang gen']
+];
+const ROADMAP=[
+ ['🤰 Từ bây giờ đến ngày sinh',['Nếu 4 tuần gần đây chưa xét nghiệm, làm <b>Hb và ferritin</b>','Tiếp tục uống <b>acid folic và vitamin bầu</b> theo đơn','Mỗi bữa có 1 lòng bàn tay đạm và 1 bát rau lá xanh đậm','Báo bác sĩ sản về gen thalassemia và chỉ số Hb để chuẩn bị nếu mất máu','Ngủ nằm nghiêng (trái hay phải đều được), kê gối giữa hai chân']],
+ ['🏥 Ngay sau sinh (ngày 1–3)',['Hỏi kết quả Hb sau sinh. Bác sĩ sẽ quyết định có cần bổ sung sắt hay truyền máu không','Ăn sớm, uống đủ nước','Ngồi dậy và đứng lên <b>từ từ</b> vì dễ chóng mặt']],
+ ['🍼 Tuần 1–6 sau sinh',['Nếu ferritin thấp: uống sắt <b>theo đơn</b>, thường 3 tháng','Tiếp tục acid folic trong thời gian cho con bú','Thực đơn giàu đạm và folate, ngủ bù','Khám hậu sản ở tuần thứ 6: <b>xét nghiệm lại công thức máu</b>']],
+ ['🌱 Tháng 2–3',['Nếu đang uống sắt: xét nghiệm lại Hb và ferritin. <b>Ngừng sắt khi ferritin đã đủ</b> để tránh thừa sắt','Bắt đầu chăm da đầu: xoa bóp 4–5 phút mỗi ngày']],
+ ['💇‍♀️ Tháng 3–6: giai đoạn rụng tóc sau sinh',['Tóc sẽ <b>rụng nhiều hơn</b>. Đây là do hormone, rất thường gặp, không có nghĩa bệnh nặng thêm','Duy trì đạm, kẽm, folate từ thức ăn','Tỉa tóc ngắn hơn hoặc cắt lớp cho tóc trông dày hơn','Nếu rụng thành mảng hói: khám da liễu, xét nghiệm tuyến giáp và ferritin']],
+ ['✨ Tháng 6–12',['Tóc con bắt đầu mọc ở chân tóc','Xét nghiệm Hb và ferritin mỗi 6–12 tháng','Trước khi mang thai lần sau: <b>tư vấn di truyền</b> cùng chồng']]
+];
+const SUPPS=[
+ ['Acid folic','Suốt thai kỳ và trong thời gian cho con bú','Người mang gen thalassemia thường được kê <b>liều cao hơn</b> người khác. Uống theo đúng liều bác sĩ kê'],
+ ['Sắt','<b>Chỉ khi ferritin thấp</b> (khi mang thai thường là dưới 30 ng/mL)','Uống lúc bụng đói hoặc trước ăn 1 giờ, kèm nước cam. Uống cách sữa, canxi, trà, cà phê 2 giờ. Xét nghiệm lại sau 4–8 tuần'],
+ ['Vitamin bầu tổng hợp','Hằng ngày, đến hết thời gian cho con bú','Xem thành phần: nếu đã có sắt mà chưa xét nghiệm ferritin, hãy hỏi bác sĩ có cần đổi loại không'],
+ ['Canxi','Tổng 1000 mg/ngày (từ thức ăn cộng với viên uống)','Uống sau bữa trưa hoặc tối. Uống cách viên sắt 2 giờ'],
+ ['Vitamin D','Thường 400–1000 IU/ngày','Hỏi bác sĩ, nên xét nghiệm nếu có thể'],
+ ['DHA (omega-3)','200–300 mg/ngày','Hoặc ăn cá béo 2–3 bữa mỗi tuần'],
+ ['Vitamin B12','Nếu xét nghiệm thấp hoặc ít ăn thịt, cá','Uống theo đơn'],
+ ['Biotin, kẽm (cho tóc)','Chỉ khi thiếu','Vitamin bầu thường đã có kẽm. <b>Ngừng biotin 3 ngày trước khi xét nghiệm máu</b> vì biotin làm sai kết quả tuyến giáp']
+];
+const isPreg=()=>!S.baby.dob&&!!S.mom.dueDate;
+const gestDays=()=>S.mom.dueDate?280-daysBetween(todayKey(),S.mom.dueDate):null;
+
 /* ===================== TAB ===================== */
 let curTab='today';
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
@@ -555,6 +629,35 @@ function logDesc(L){
   case'nhiet_do':return`${L.temp}°C`;
   default:return''}
 }
+/* ===== Trước sinh ===== */
+function renderPreg(){const g=gestDays(),left=daysBetween(todayKey(),S.mom.dueDate),p=S.mom.prep||{};
+ const done=PREP.filter(x=>p[x[0]]).length;
+ return`<div class="card"><h2>🤰 Đang mang thai: tuần ${Math.floor(g/7)} + ${g%7} ngày</h2>
+  <div class="grid g3"><div class="stat"><small>Còn đến ngày dự sinh</small><b>${left} ngày</b><small>${fmtD(S.mom.dueDate)}</small></div>
+  <div class="stat ${done===PREP.length?'ok':'warn'}"><small>Chuẩn bị đi sinh</small><b>${done}/${PREP.length}</b><small>việc đã xong</small></div></div>
+  <p class="muted">Từ tuần 37 trở đi, em bé có thể chào đời bất cứ lúc nào. Khi bé ra đời, vào ⚙️ Cài đặt nhập ngày sinh và cân nặng, các mục theo dõi bé sẽ tự bật lên.</p></div>
+  <div class="card"><h2>👣 Đếm cử động thai</h2>
+  <p class="muted">Mỗi ngày, chọn lúc bé hay đạp (thường là sau bữa ăn), nằm nghiêng và đếm. <b>Bình thường bé có đủ 10 cử động trong vòng 2 giờ</b>, thường nhanh hơn nhiều.</p>
+  <div id="kickBox"></div></div>
+  <div class="card"><h2>🎒 Danh sách chuẩn bị đi sinh</h2>
+  ${PREP.map(([k,t])=>`<label class="habit ${p[k]?'done':''}" style="color:inherit;font-size:15px;margin:0"><input type="checkbox" ${p[k]?'checked':''} onchange="S.mom.prep['${k}']=this.checked;save()"><span>${t}</span></label>`).join('')}</div>
+  <div class="alert red">🚨 <b>Đến viện ngay</b> nếu: ra máu, rỉ hoặc vỡ ối, thai máy ít đi, đau đầu dữ dội hoặc nhìn mờ, nhìn đôi, chuyển dạ đều khoảng 5 phút/cơn. <a href="#" onclick="showTab('alert');return false">Xem đầy đủ →</a></div>`}
+function renderKick(){const b=$('kickBox');if(!b)return;const k=S.kick;
+ const hist=[...S.kickLogs].slice(-5).reverse();
+ const tbl=hist.length?`<table style="margin-top:10px"><tr><th>Ngày</th><th>Bắt đầu</th><th>Số cử động</th><th>Thời gian</th></tr>${hist.map(h=>`<tr><td>${fmtD(h.t)}</td><td>${fmtT(h.t)}</td><td>${h.count}</td><td><span class="badge ${h.count>=10&&h.mins<=120?'ok':'warn'}">${h.mins} phút</span></td></tr>`).join('')}</table>`:'';
+ if(!k){b.innerHTML=`<button class="btn" onclick="startKick()">▶️ Bắt đầu đếm</button>${tbl}`;return}
+ const m=Math.floor((Date.now()-k.start)/60000),sec=Math.floor((Date.now()-k.start)/1000)%60;
+ b.innerHTML=`<div class="timer" style="font-size:20px;padding:22px" onclick="kickPlus()">👣 Bấm mỗi khi bé đạp, máy hoặc xoay<br><span style="font-size:34px">${k.count}/10</span><br><small>${pad(m)}:${pad(sec)}</small></div>
+  ${m>=120&&k.count<10?'<div class="alert red">Đã 2 giờ mà chưa đủ 10 cử động. Hãy <b>đến viện để kiểm tra tim thai</b>.</div>':''}
+  <div class="row" style="margin-top:8px"><button class="btn sec sm" onclick="endKick()">Kết thúc và lưu</button></div>${tbl}`}
+function startKick(){S.kick={start:Date.now(),count:0};save()}
+function kickPlus(){S.kick.count++;persist();if(S.kick.count>=10)endKick();else renderKick()}
+function endKick(){const k=S.kick;if(!k)return;const mins=Math.max(1,Math.round((Date.now()-k.start)/60000));const d=new Date(k.start);
+ S.kickLogs.push({t:dKey(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes()),count:k.count,mins});S.kick=null;save();
+ if(k.count>=10)toast('✓ Đủ 10 cử động trong '+mins+' phút. Bé khỏe!');
+ else alertBox(`Chỉ đếm được <b>${k.count}</b> cử động trong ${mins} phút. Hãy ăn nhẹ, nằm nghiêng rồi đếm lại. Nếu sau 2 giờ vẫn chưa đủ 10 lần, hoặc bé đạp ít hơn hẳn mọi ngày, hãy <b>đến viện ngay</b>.`)}
+setInterval(()=>{if(S.kick&&curTab==='today')renderKick()},1000);
+
 /* Bấm giờ bú */
 function startTimer(side){S.timer={side,start:Date.now()};save()}
 function stopTimer(){const tm=S.timer;if(!tm)return;const min=Math.max(1,Math.round((Date.now()-tm.start)/60000));
@@ -575,7 +678,7 @@ function dayStats(k){const L=S.logs.filter(x=>x.t.slice(0,10)===k);
 /* ===================== RENDER ===================== */
 function render(){
  const ad=babyAgeDays();
- $('hdrSub').textContent=S.baby.dob?`${S.baby.name||'Bé'}: ${ageText(ad)} · Mẹ ${S.mom.name||''} sau sinh ${Math.floor((ad||0)/7)} tuần`:'Vào tab ⚙️ Cài đặt để nhập thông tin ban đầu';
+ $('hdrSub').textContent=isPreg()?`🤰 Mẹ ${S.mom.name||''} · Thai ${Math.floor(gestDays()/7)} tuần ${gestDays()%7} ngày · còn ${daysBetween(todayKey(),S.mom.dueDate)} ngày đến ngày dự sinh`:S.baby.dob?`${S.baby.name||'Bé'}: ${ageText(ad)} · Mẹ ${S.mom.name||''} sau sinh ${Math.floor((ad||0)/7)} tuần`:'Vào tab ⚙️ Cài đặt để nhập thông tin ban đầu';
  if(curTab==='today')renderToday();
  if(curTab==='baby')renderBaby();
  if(curTab==='mom')renderMom();
@@ -584,7 +687,9 @@ function render(){
  if(curTab==='settings')renderSettings();
 }
 function renderToday(){
- $('setupHint').innerHTML=S.baby.dob?'':`<div class="alert blue">👋 Chào bạn! Hãy vào <b>⚙️ Cài đặt</b> để nhập ngày sinh của bé và thông tin của mẹ trước nhé. <button class="btn sm" onclick="showTab('settings')">Đi tới Cài đặt</button></div>`;
+ const preg=isPreg();document.querySelectorAll('.babyOnly').forEach(e=>e.style.display=preg?'none':'');
+ $('pregBox').innerHTML=preg?renderPreg():'';if(preg)renderKick();
+ $('setupHint').innerHTML=S.baby.dob||preg?'':`<div class="alert blue">👋 Chào bạn! Hãy vào <b>⚙️ Cài đặt</b> để nhập ngày sinh của bé và thông tin của mẹ trước nhé. <button class="btn sm" onclick="showTab('settings')">Đi tới Cài đặt</button></div>`;
  renderTimer();renderTodayStats();
  const k=todayKey();const L=S.logs.filter(x=>x.t.slice(0,10)===k).sort((a,b)=>b.t.localeCompare(a.t));
  $('todayLog').innerHTML=L.length?`<table><tr><th>Giờ</th><th>Hoạt động</th><th>Chi tiết</th><th></th></tr>${L.map(x=>`<tr><td>${fmtT(x.t)}</td><td>${LOGTYPES[x.type].icon} ${LOGTYPES[x.type].name}</td><td>${esc(logDesc(x))}${x.note?'<br><span class="muted">'+esc(x.note)+'</span>':''}</td><td style="white-space:nowrap"><button class="del" title="Sửa" onclick="openLog('',{},'${x.id}')">✏️</button><button class="del" title="Xóa" onclick="delLog('${x.id}')">✕</button></td></tr>`).join('')}</table>`:'<p class="muted">Chưa có ghi chép nào hôm nay.</p>';
@@ -612,6 +717,7 @@ function renderTodayStats(){
 }
 
 function renderBaby(){
+ $('babyPregNote').innerHTML=isPreg()?'<div class="alert blue">🤰 Bé chưa chào đời. Các mục ở đây sẽ dùng được sau khi bạn nhập ngày sinh của bé ở ⚙️ Cài đặt. Lịch tiêm sẽ tự tính theo ngày sinh.</div>':'';
  // 7 ngày
  let rows='';for(let i=0;i<7;i++){const k=addDays(todayKey(),-i),s=dayStats(k);
   rows+=`<tr><td>${fmtD(k)}</td><td>${s.feeds}</td><td>${s.wet}</td><td>${s.dirty}</td><td>${s.ml}</td><td>${(s.sleep/60).toFixed(1)}</td><td>${s.temps.length?Math.max(...s.temps)+'°C':''}</td></tr>`}
@@ -678,7 +784,25 @@ function habitList(){const out=BASE_HABITS.map(h=>({...h}));
  S.mom.issues.forEach(id=>{const I=ISSUES.find(x=>x.id===id);if(I)I.habits.forEach((t,i)=>out.push({id:id+'_'+i,t,tag:I.name.split(',')[0]}))});
  S.mom.customHabits.forEach(h=>out.push({id:h.id,t:h.t,tag:'Của tôi',custom:true}));return out}
 function toggleIssue(id){const a=S.mom.issues;const i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);save()}
+function renderMyPlan(){const show=['thalassemia','thieu_mau','rung_toc'].some(i=>S.mom.issues.includes(i));
+ $('myPlanCard').style.display=show?'':'none';if(!show)return;const t=S.mom.tests||{};
+ $('myPlan').innerHTML=`<h3>1️⃣ Xét nghiệm, thăm khám cần làm</h3>
+  ${TESTS.map(([k,n,w])=>`<label class="habit ${t[k]?'done':''}" style="color:inherit;font-size:15px;margin:0"><input type="checkbox" ${t[k]?'checked':''} onchange="S.mom.tests['${k}']=this.checked;save()"><span><b>${n}</b>: <span class="muted">${w}</span></span></label>`).join('')}
+  <h3>2️⃣ Hướng dẫn uống bổ sung</h3>
+  <div class="alert orange">⚠️ Nguyên tắc quan trọng nhất với người mang gen thalassemia: <b>không tự uống sắt</b>. Chỉ uống khi xét nghiệm <b>ferritin thấp</b> và bác sĩ kê đơn.</div>
+  <div class="tbl-wrap"><table><tr><th>Chất</th><th>Khi nào dùng</th><th>Cách dùng, lưu ý</th></tr>${SUPPS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>
+  <p class="muted"><b>Lịch uống gợi ý:</b> 🌅 Sáng, trước ăn 1 giờ: sắt (nếu có đơn) với nước cam. 🍳 Sau bữa sáng: vitamin bầu, acid folic, DHA, vitamin D. 🍚 Sau bữa trưa hoặc tối: canxi.</p>
+  <h3>3️⃣ Lộ trình theo từng giai đoạn</h3>
+  ${ROADMAP.map(([n,it],i)=>`<div class="stage ${(isPreg()&&i===0)||(!isPreg()&&S.baby.dob&&i===roadmapIdx())?'now':''}"><b>${n}</b><ul>${it.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`).join('')}
+  <h3>4️⃣ Chăm sóc tóc thưa</h3>
+  <ul><li>Gội 2–3 lần/tuần bằng dầu gội dịu nhẹ, nước ấm (không dùng nước nóng). Chải tóc khi tóc đã khô, dùng lược răng thưa.</li>
+  <li>Xoa bóp da đầu bằng đầu ngón tay 4–5 phút mỗi ngày.</li>
+  <li>Buộc tóc lỏng, không đội mũ chật. Hạn chế sấy nóng, uốn, ép, nhuộm khi mang thai và cho con bú.</li>
+  <li><b>Thuốc mọc tóc (minoxidil) không dùng khi mang thai.</b> Khi đang cho con bú, phải hỏi bác sĩ trước.</li>
+  <li>Tóc thưa do thiếu máu sẽ cải thiện dần trong <b>3–6 tháng</b> khi chỉ số máu ổn định. Hãy kiên trì.</li></ul>`}
+function roadmapIdx(){const d=babyAgeDays();return d<4?1:d<42?2:d<90?3:d<180?4:5}
 function renderMom(){
+ renderMyPlan();
  $('issueChips').innerHTML=ISSUES.map(I=>`<span class="chip ${S.mom.issues.includes(I.id)?'on':''}" onclick="toggleIssue('${I.id}')">${I.icon} ${I.name}</span>`).join('');
  const sel=ISSUES.filter(I=>S.mom.issues.includes(I.id));
  $('issuePlans').innerHTML=sel.length?sel.map(I=>`<div class="plan"><h3>${I.icon} ${I.name}</h3>
@@ -709,7 +833,8 @@ function renderMom(){
  chart($('momChart'),{series:[{name:'Cân nặng (kg)',color:'#b05ad6',data:wd.map(m=>[toX(m.date),m.weight])}],xFmt:x=>{const d=new Date(base+x*86400000);return pad(d.getDate())+'/'+pad(d.getMonth()+1)},yUnit:'kg',empty:'Nhập cân nặng để xem biểu đồ'});
  // vận động
  const wk=S.baby.dob?babyAgeDays()/7:null,shift=S.mom.birthType==='mo'?2:0;
- $('exerciseBox').innerHTML=(wk!=null?`<p>Bạn đang ở <b>tuần thứ ${Math.floor(wk)}</b> sau sinh.${shift?' Vì <b>sinh mổ</b>, mỗi giai đoạn nên lùi lại khoảng 2–4 tuần so với lịch dưới đây.':''}</p>`:'<p class="muted">Nhập ngày sinh của bé để xác định giai đoạn.</p>')+
+ const pregStage=isPreg()?`<div class="stage now"><b>🤰 Cuối thai kỳ (hiện tại)</b> <span class="badge ok">Giai đoạn hiện tại</span><ul><li>Đi bộ 20–30 phút mỗi ngày nếu bác sĩ không cấm</li><li>Kegel 3 hiệp × 10 lần; ngồi bóng, xoay hông nhẹ</li><li>Tập thở chậm (hít vào 4 giây, thở ra 6 giây) để chuẩn bị cho chuyển dạ</li><li>Ngủ nằm nghiêng, bên trái hay phải đều được, kê gối giữa hai chân. Tránh nằm ngửa lâu</li></ul></div><p class="muted">Các giai đoạn dưới đây áp dụng <b>sau khi sinh</b>:</p>`:'';
+ $('exerciseBox').innerHTML=pregStage+(isPreg()?'':wk!=null?`<p>Bạn đang ở <b>tuần thứ ${Math.floor(wk)}</b> sau sinh.${shift?' Vì <b>sinh mổ</b>, mỗi giai đoạn nên lùi lại khoảng 2–4 tuần so với lịch dưới đây.':''}</p>`:'<p class="muted">Nhập ngày sinh của bé để xác định giai đoạn.</p>')+
   STAGES.map(s=>`<div class="stage ${wk!=null&&wk-shift>=s.from&&wk-shift<s.to?'now':''}"><b>${s.name}</b>${wk!=null&&wk-shift>=s.from&&wk-shift<s.to?' <span class="badge ok">Giai đoạn hiện tại</span>':''}<ul>${s.items.map(i=>'<li>'+i+'</li>').join('')}</ul></div>`).join('')+
   '<p class="muted">Ngừng tập và đi khám nếu: ra máu đỏ tươi nhiều hơn, đau ngực, chóng mặt, đau vết mổ, són tiểu tăng lên.</p>';
  // tinh thần
@@ -762,7 +887,8 @@ function addMood(){const m={date:todayKey(),q1:+$('q1').value,q2:+$('q2').value,
 /* ===================== THỰC ĐƠN ===================== */
 function renderMenu(){
  $('menuTable').innerHTML=`<table><tr><th>Ngày</th><th>Sáng</th><th>Phụ sáng</th><th>Trưa</th><th>Phụ chiều</th><th>Tối</th></tr>${MENU.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</table>
-  <p class="muted">Bữa đêm: 1 cốc sữa ấm hoặc 1 bát cháo nhỏ. Mỗi lần cho bé bú, mẹ uống 1 cốc nước.</p>`;
+  <p class="muted">Bữa đêm: 1 cốc sữa ấm hoặc 1 bát cháo nhỏ. Mỗi lần cho bé bú, mẹ uống 1 cốc nước.</p>
+  ${isPreg()?'<div class="alert blue">🤰 Thực đơn này dùng được ngay từ bây giờ, trong 3 tháng cuối thai kỳ. Chia thành 5–6 bữa nhỏ để đỡ đầy bụng và ợ nóng. Tránh đồ sống, tái (gỏi, sushi, trứng lòng đào) và pate.</div>':''}`;
  const sel=ISSUES.filter(I=>S.mom.issues.includes(I.id));
  $('menuPersonal').innerHTML=sel.length?sel.map(I=>`<div class="plan"><h3>${I.icon} ${I.name}</h3><div class="lbl g">Ưu tiên thêm vào thực đơn</div><ul>${I.eat.map(x=>'<li>'+x+'</li>').join('')}</ul><div class="lbl r">Bớt hoặc thay thế</div><ul>${I.limit.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`).join('')
   :'<div class="alert blue">Chưa chọn vấn đề sức khỏe nào. Vào tab 💗 Mẹ để chọn, thực đơn sẽ có lưu ý riêng cho bạn.</div>';
@@ -771,9 +897,9 @@ function renderMenu(){
 /* ===================== CÀI ĐẶT ===================== */
 function renderSettings(){const b=S.baby,m=S.mom;
  $('bName').value=b.name;$('bDob').value=b.dob;$('bSex').value=b.sex;$('bBW').value=b.birthWeight;$('bBL').value=b.birthLength;$('bFeed').value=b.feed||'me';
- $('mName').value=m.name;$('mBirth').value=m.birthType;$('mYear').value=m.year;$('mH').value=m.height;$('mPre').value=m.prePregWeight;$('mMed').value=m.med}
+ $('mName').value=m.name;$('mBirth').value=m.birthType;$('mYear').value=m.year;$('mH').value=m.height;$('mPre').value=m.prePregWeight;$('mMed').value=m.med;$('mDue').value=m.dueDate||''}
 function saveProfile(){Object.assign(S.baby,{name:$('bName').value.trim(),dob:$('bDob').value,sex:$('bSex').value,birthWeight:$('bBW').value,birthLength:$('bBL').value,feed:$('bFeed').value});
- Object.assign(S.mom,{name:$('mName').value.trim(),birthType:$('mBirth').value,year:$('mYear').value,height:$('mH').value,prePregWeight:$('mPre').value,med:$('mMed').value.trim()});
+ Object.assign(S.mom,{name:$('mName').value.trim(),birthType:$('mBirth').value,year:$('mYear').value,height:$('mH').value,prePregWeight:$('mPre').value,med:$('mMed').value.trim(),dueDate:$('mDue').value});
  if(S.mom.birthType==='mo'&&!S.mom.issues.includes('vet_mo')&&babyAgeDays()!=null&&babyAgeDays()<84)S.mom.issues.push('vet_mo');
  save();toast('Đã lưu thông tin ✓')}
 const PHONES=[['bs_nhi','Bác sĩ nhi / phòng khám'],['bs_san','Bác sĩ sản'],['tiem','Cơ sở tiêm chủng'],['nguoi_than','Người thân gần nhà']];
