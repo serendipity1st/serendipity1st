@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kế hoạch apply việc tiếng Anh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, gentle: a mother's personal plan, calm and clear
+   IDEA a baby growth ruler: the plan advances by the baby's age, station by station
+   PICTURE a thick timeline across a berry band, each station holding the jobs to apply then, chips coloured by status
+   COLOUR white ground, deep berry band, cornflower blue support, sunflower accent for "đang test"
+   TYPE Nunito 800 display + Nunito Sans text (rounded, full Vietnamese support)
+   LAYOUT laptop: title + overall progress over the timeline band, then one column of job cards (facts left, checklist right); phone: timeline turns vertical, cards stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141017);--ink:light-dark(#1d1726,#f3eef7);--muted:light-dark(#5b5266,#b8aec2);--line:light-dark(#e7dfe8,#352c39);--soft:light-dark(#fbf0f5,#211822);--band:light-dark(#9e2459,#3b1431);--bandInk:#fff;--berry:light-dark(#b0306a,#f27fac);--blue:light-dark(#2f5fd0,#90b1ff);--sun:#f2b705;--card:light-dark(#ffffff,#1b151e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.6vw,46px);text-wrap:balance}
+h2{font-size:24px;margin-bottom:14px}
+h3{font-size:21px}
+a{color:var(--blue)}
+.top{background:var(--band);color:var(--bandInk)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.head p{margin:10px 0 0;max-width:62ch;opacity:.92}
+.total{text-align:right}
+.total b{font-family:Nunito,sans-serif;font-size:clamp(40px,6vw,60px);line-height:1;display:block;white-space:nowrap}
+.total span{font-size:14px;opacity:.9}
+.tbar{height:8px;border-radius:8px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden;width:220px;margin-left:auto}
+.tbar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+.ruler{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.ruler::before{content:"";position:absolute;left:12px;right:12px;top:19px;height:8px;border-radius:8px;background:rgba(255,255,255,.35)}
+.st{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;border-radius:14px}
+.st:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.dot{width:46px;height:46px;border-radius:50%;background:#fff;color:#9e2459;display:grid;place-items:center;font:800 15px Nunito,sans-serif;position:relative;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.st.on .dot{background:var(--sun);color:#3b1431}
+.st h3{color:#fff;font-size:19px;margin:12px 0 2px}
+.st small{display:block;font-size:14px;opacity:.88;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13.5px;font-weight:700;padding:4px 10px;border-radius:20px;background:#fff;color:#2a1f30;white-space:nowrap}
+.chip.danop{background:#cfdcff;color:#132e6b}.chip.test{background:var(--sun);color:#3b2a00}.chip.do{background:#ffd6e6;color:#6d1238}.chip.do::before{content:"✓ "}.chip.truot{background:rgba(255,255,255,.4);color:#fff;text-decoration:line-through}
+.filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;font-size:14px}
+.btn{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.prep{background:var(--soft)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ul.steps{list-style:none;margin:0;padding:0}
+ul.steps li{border-top:1px solid var(--line)}
+ul.steps li:first-child{border-top:0}
+ul.steps label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;min-height:44px;cursor:pointer}
+ul.steps input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--berry);flex:none}
+ul.steps input:checked+span{color:var(--muted);text-decoration:line-through}
+.cards{display:grid;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px)}
+.ch{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tag{font-size:13.5px;font-weight:700;color:var(--berry);margin-bottom:4px}
+select,textarea{font:16px "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
+select{min-height:44px;padding:0 12px}
+select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+textarea{width:100%;min-height:70px;padding:10px;resize:vertical}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:0 0 16px}
+dt{font-size:14px;color:var(--muted);font-weight:700}
+dd{margin:0}
+.pay{font-weight:700}
+.tip{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;margin:0 0 6px}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:0 0 6px}
+.prog .bar{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--berry);width:0;transition:width .3s}
+.small{font-size:14px;color:var(--muted)}
+.avoid table{width:100%;border-collapse:collapse}
+.avoid th,.avoid td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.avoid th{font-size:14px;color:var(--muted)}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rules li{padding-left:34px;position:relative}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--berry);color:#fff;font:800 13px/24px Nunito,sans-serif;text-align:center}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){.tbar i,.prog .bar i{transition:none}}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.head{grid-template-columns:minmax(0,1fr)}.total{text-align:left}.tbar{margin-left:0}.ruler{grid-template-columns:minmax(0,1fr);gap:22px;padding-left:4px}.ruler::before{left:23px;right:auto;top:12px;bottom:12px;width:8px;height:auto}.st{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;align-content:start}.st .dot{grid-row:span 3}.st h3{margin-top:4px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>Kế hoạch apply việc tiếng Anh theo tuổi của bé</h1>
+    <p>Mỗi trạm là thời điểm nên nộp hồ sơ. Bấm vào trạm để lọc việc, tick từng bước khi làm xong và cập nhật trạng thái. Các tick và ghi chú được lưu trong trình duyệt này.</p>
+   </div>
+   <div class="total"><b id="tNum">0/0</b><span>bước đã xong</span><div class="tbar"><i id="tBar"></i></div></div>
+  </div>
+  <div class="ruler" id="ruler"></div>
+  <div class="filter"><button class="btn" id="all" type="button">Xem tất cả việc</button><span id="fLabel">Đang xem: tất cả</span></div>
+ </div>
+</header>
+
+<section class="band prep">
+ <div class="wrap grid2">
+  <div>
+   <h2>Chuẩn bị chung, làm một lần dùng cho mọi nơi</h2>
+   <p class="small">Nên xong trước khi sinh. Hồ sơ quốc tế xét duyệt mất vài tuần, nên nộp sớm vẫn lợi hơn.</p>
+   <div class="prog"><span id="pc-chung">0/0</span><span class="bar"><i id="pb-chung"></i></span></div>
+  </div>
+  <ul class="steps" id="s-chung"></ul>
+ </div>
+</section>
+
+<main class="band">
+ <div class="wrap">
+  <h2 id="listTitle">Kế hoạch cho từng việc</h2>
+  <div class="cards" id="cards"></div>
+ </div>
+</main>
+
+<section class="band prep">
+ <div class="wrap grid2">
+  <div class="avoid">
+   <h2>Không nên apply</h2>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Nền tảng</th><th>Lý do</th></tr></thead>
+    <tbody>
+     <tr><td>Outlier</td><td>Việc chia theo dự án, tiếng Việt ít, tài khoản ngoài Mỹ bị soi kỹ. Cứ để tài khoản yên, có email mời thì xem.</td></tr>
+     <tr><td>GoTranscript</td><td>Người làm quá đông, tối đa 0,60 USD/phút audio, xét duyệt 30–60 ngày.</td></tr>
+     <tr><td>Rev</td><td>Chỉ nhận người ở 9 nước, không có Việt Nam.</td></tr>
+     <tr><td>Remotasks</td><td>Ngừng nhận đăng ký từ Việt Nam từ 2024.</td></tr>
+     <tr><td>Cambly</td><td>Chỉ nhận người bản ngữ.</td></tr>
+     <tr><td>DataAnnotation</td><td>Nhiều khả năng không nhận người ở Việt Nam. Vào bằng VPN có thể bị khóa tài khoản và mất tiền.</td></tr>
+    </tbody>
+   </table></div>
+  </div>
+  <div>
+   <h2>5 quy tắc tránh lừa đảo</h2>
+   <ol class="rules">
+    <li>Không nộp bất kỳ khoản phí, tiền cọc hay phí đào tạo nào.</li>
+    <li>Không làm việc qua Telegram hoặc Zalo với "nhà tuyển dụng" tự nhắn tin trước.</li>
+    <li>Chỉ nộp qua trang tuyển dụng chính thức (lever.co, greenhouse, trang chủ công ty, TopCV, YBOX…).</li>
+    <li>Từ chối mọi việc kiểu "like video", "chốt đơn ảo", trả hoa hồng nhỏ trước rồi bắt nạp tiền.</li>
+    <li>Không đưa mã OTP, mật khẩu ngân hàng hay ảnh CCCD cho người lạ qua tin nhắn.</li>
+   </ol>
+  </div>
+ </div>
+ <div class="wrap"><p class="small" style="margin-top:28px">Mức trả và yêu cầu lấy theo tin tuyển dụng tìm được đến 12/2026. Nhiều tin có thể đã hết hạn và không nơi nào công bố tỉ lệ đỗ, nên hãy mở link kiểm tra trước khi nộp.</p></div>
+</section>
+
+<script>
+{
+const PH=[
+ {id:"truoc",n:"Trước sinh",d:"Nộp hồ sơ, làm bài thi"},
+ {id:"p03",n:"0–3 tháng",d:"Chỉ việc theo bài, không theo ca"},
+ {id:"p36",n:"3–6 tháng",d:"Mở dịch vụ riêng, nhận học liệu"},
+ {id:"p6",n:"Từ 6 tháng",d:"Việc có lịch cố định"}
+];
+const CHUNG=["Tạo một Gmail riêng cho việc làm thêm","Mở PayPal chính chủ, liên kết thẻ hoặc tài khoản ngân hàng Việt Nam","Mở Payoneer và kiểm tra phí rút về ngân hàng Việt Nam hiện tại","Scan CCCD hai mặt và chứng chỉ IELTS thành PDF","Viết CV tiếng Anh 1 trang: band IELTS từng kỹ năng, số năm dạy, nhóm học viên mất gốc","Viết CV tiếng Việt cho các trung tâm trong nước","Chuẩn bị 2 bài mẫu: một bài Writing đã chữa có nhận xét, một bài giảng ngắn cho người mất gốc","Đặt thông báo việc làm trên YBOX, 123job, TopCV, Glints: \"cộng tác viên học thuật IELTS\", \"online\", \"Vietnamese (VN)\"","Kiểm tra máy tính, tai nghe, mạng; chọn một góc làm việc yên tĩnh"];
+const JOBS=[
+ {id:"telus",ph:"truoc",pri:"Ưu tiên 1",short:"TELUS",name:"TELUS Digital – Media Search Analyst / Ads Assessor (Vietnamese VN)",
+  pay:"Chưa có số cho VN; tham chiếu tin Indonesia khoảng 5 USD/giờ",req:"Thành thạo tiếng Việt và tiếng Anh. Sống ở VN ít nhất 1 năm (Media Search) hoặc 3 năm liên tục (Ads). Có thiết bị Apple (Media Search) hoặc smartphone (Ads)",time:"Bán thời gian, dài hạn, linh hoạt",payout:"Chưa xác minh, hỏi khi nhận offer",test:"Hồ sơ → xác minh cư trú → bài thi theo tài liệu hướng dẫn",
+  steps:["Mở tin tuyển, kiểm tra còn hạn","Kiểm tra thiết bị: iPhone, iPad hoặc Mac cho vị trí Media Search","Nộp bằng CV tiếng Anh, khai đúng địa chỉ ở Việt Nam, tắt VPN","Hoàn tất xác minh danh tính và cư trú","Đọc kỹ tài liệu hướng dẫn trong 2–3 buổi trước khi thi","Làm bài thi lúc yên tĩnh, không làm vội","Ký hợp đồng, cài phương thức nhận tiền, hỏi rõ mức trả cho Việt Nam"],
+  tip:"Bài thi dài và khó nhất danh sách, nên làm xong trước khi sinh. Nếu tin hết hạn, TELUS thường mở lại đợt mới: lưu link và kiểm tra mỗi tháng.",
+  links:[["Media Search Analyst – VN","https://www.careers-page.com/telus-international/job/L8R397R3"],["Ads Assessor – VN","https://www.careers-page.com/telus-international/job/QW938YY6"],["Tin 2026 trên NEU Jobs","https://jobs.neu.edu.vn/jobs/cong-tac-vien-danh-gia-quang-cao-telus-digital-1202608271038"],["CareerViet","https://careerviet.vn/en/search-job/media-search-analyst-vietnamese-vn.35C6BD47.html"]]},
+ {id:"welo",ph:"truoc",pri:"Ưu tiên 3",short:"Welo Data",name:"Welo Data – Vietnamese Talent Hub / Ads Quality Rater / Data Trainer",
+  pay:"Data Trainer 30 USD/giờ, 10 giờ/tuần; QC 36 USD/giờ, 20 giờ/tuần (theo tin)",req:"Sống tại Việt Nam, tiếng Việt bản ngữ, tiếng Anh tốt",time:"Theo dự án, 10–20 giờ/tuần",payout:"Chưa xác minh",test:"Xác minh danh tính nhiều lần, cấm VPN, bài đánh giá",
+  steps:["Nộp vào Vietnamese Talent Hub để vào danh sách chờ dự án","Nộp thêm Ads Quality Rater – Vietnamese (Vietnam)","Hoàn tất xác minh danh tính, tắt VPN","Làm bài đánh giá","Hỏi cách thanh toán về Việt Nam trước khi ký","Trong 6 tháng đầu chỉ nhận dự án tối đa 10 giờ/tuần"],
+  tip:"Dự án có thể dừng đột ngột. Hãy coi đây là thu nhập theo đợt, không phải lương cố định.",
+  links:[["Vietnamese Talent Hub","https://jobs.lever.co/weloglobal/47092d20-e49b-4739-98e1-62859a16f10d"],["Ads Quality Rater – VN","https://jobs.lever.co/weloglobal/a46af707-c39e-4b0e-9744-5b59e621e085"],["Data Trainer (Chiron)","https://jobgether.com/offer/6a5e69511b23f4f87b2a305b-project-chiron---vietnamese-data-trainer"]]},
+ {id:"prolific",ph:"truoc",pri:"Nguồn phụ",short:"Prolific",name:"Prolific – AI Trainer Vietnam",
+  pay:"Khoảng 20 USD/giờ mỗi task",req:"Đang ở Việt Nam, có tài khoản PayPal",time:"Không đều, nhận task khi có",payout:"PayPal (bắt buộc)",test:"Bài test kỹ năng ngắn → được mời vào Prolific",
+  steps:["Có PayPal trước khi nộp","Làm bài test kỹ năng","Nhận lời mời, hoàn tất hồ sơ","Chỉ nhận task cần 1 giờ liền khi có người trông bé"],
+  tip:"Tin có thể đã cũ (một bản ghi đăng hơn 6 tháng), nhưng nộp thử không mất gì.",
+  links:[["AI Trainer – Vietnam","https://job-boards.greenhouse.io/prolific/jobs/4671668101"]]},
+ {id:"zim",ph:"p03",pri:"Ưu tiên 2",short:"ZIM",name:"ZIM Academy – Cộng tác viên học thuật IELTS (online toàn quốc)",
+  pay:"100.000–1.250.000 đ/bài đạt chuẩn",req:"IELTS 7.5+, Writing 7.0+; có kinh nghiệm là lợi thế",time:"Theo bài, tự chọn giờ",payout:"Chuyển khoản ngân hàng VN (dự kiến)",test:"Có thể có bài viết thử",
+  steps:["Đặt thông báo \"ZIM cộng tác viên học thuật\" trên YBOX và 123job ngay từ trước sinh","Viết sẵn 2 bài mẫu: giải thích một điểm ngữ pháp cho người mất gốc, phân tích một đề Writing Task 2","Cập nhật CV tiếng Việt, ghi rõ band từng kỹ năng","Nộp ngay khi tin mở","Hỏi trước: mấy vòng sửa, tỉ lệ bài được duyệt, thời hạn thanh toán","Làm bài thử, bám sát brief"],
+  tip:"Bài không đạt chuẩn thì không được trả. Đọc các bài ZIM đã đăng trên website để bắt đúng giọng văn trước khi viết.",
+  links:[["Tin YBOX 2026","https://ybox.vn/tuyen-dung/online-toan-quoc-he-thong-trung-tam-anh-ngu-zim-tuyen-dung-cong-tac-vien-hoc-thuat-ielts-viet-bai-hsk-tieng-trung-part-time-2026-6976f1500c774205b64e9661"],["Tin 123job 2026","https://123job.vn/viec-lam/online-toan-quoc-he-thong-trung-tam-anh-ngu-zim-tuyen-dung-cong-tac-vien-hoc-thuat-ielts-viet-bai-hsktieng-trung-part-time-2026-KqLaNekMD1"],["Tin 123job 2025","https://123job.vn/viec-lam/online-toan-quoc-he-thong-anh-ngu-zim-tuyen-dung-cong-tac-vien-hoc-thuat-part-time-2025-w9vaGo4zD5"]]},
+ {id:"cham",ph:"p36",pri:"Ưu tiên 4",short:"Chấm Writing",name:"Tự mở dịch vụ chấm Writing cho người mất gốc",
+  pay:"Tham chiếu: trung tâm bán 320.000–350.000 đ/bài; chị tự định giá",req:"Không cần ai duyệt",time:"Tự chọn, nhận bao nhiêu tùy sức",payout:"Chuyển khoản trực tiếp",test:"Không có",
+  steps:["Soạn bảng chấm theo 4 tiêu chí IELTS kèm mẫu nhận xét bằng tiếng Việt","Chọn giá và gói: chấm lẻ, gói 5 bài","Tạo Google Form nhận bài và thư mục Drive trả bài","Đặt hạn trả bài 48–72 giờ để chủ động lịch của con","Báo học viên cũ, đăng vào các nhóm Facebook học IELTS","Xin phản hồi của học viên (khi họ đồng ý) để làm bằng chứng"],
+  tip:"Lợi thế mà AI khó thay: giải thích bằng tiếng Việt, đúng trình độ người mất gốc.",
+  links:[["Giá tham chiếu MC IELTS","https://mcielts.com/goi-cham-bai-ielts-writing/"]]},
+ {id:"hoclieu",ph:"p36",pri:"Ưu tiên 5",short:"Học liệu",name:"Biên soạn học liệu: Edupia, Odin, 3S Media, The Vietnam Foundation",
+  pay:"Thường thỏa thuận theo dự án",req:"IELTS 6.5–7.0+, có bài mẫu",time:"Theo dự án",payout:"Chuyển khoản VN",test:"CV + bài mẫu",
+  steps:["Chọn 3 giáo án band 4.0–5.5 đang dùng, gộp thành portfolio PDF","Đặt thông báo \"cộng tác viên biên soạn học liệu tiếng Anh\"","Nộp các tin còn mở","Đọc kỹ điều khoản bản quyền và phạt hợp đồng trước khi ký"],
+  tip:"Odin từng tuyển soạn giáo trình IELTS band 4.0–5.5, đúng nhóm học viên chị đang dạy.",
+  links:[["Edupia (YBOX)","https://ybox.vn/tuyen-dung/online-hn-cong-ty-edupia-tutor-tuyen-dung-cong-tac-vien-bien-soan-hoc-lieu-online-babi-tutor-english-tutor-part-time-full-time-2025-67a95095675d104d60deb27a?feed=true"],["Odin (YBOX)","https://ybox.vn/tuyen-dung/online-hoc-vien-anh-ngu-quoc-te-odin-language-academy-tuyen-dung-cong-tac-vien-soan-giao-trinh-ielts-part-time-2024-6666a72cf573c81907821831"],["3S Media (Joboko)","https://vn.joboko.com/viec-lam-cong-tac-vien-bien-kich-noi-dung-hoc-tieng-anh-lam-remote-thoi-gian-dia-diem-linh-hoat-xvi6000701"],["The Vietnam Foundation","https://vn.joboko.com/viec-lam-hn-to-chuc-giao-duc-the-vietnam-foundation-tuyen-dung-cong-tac-vien-dich-thuat-noi-dung-part-time-2026-xvi6542817"]]},
+ {id:"appen",ph:"p36",pri:"Nguồn phụ",short:"Appen/Lionbridge",name:"Appen/CrowdGen, Lionbridge – phiên âm tiếng Việt (Vietnam)",
+  pay:"Appen 28 USD/giờ theo dự án (theo tin)",req:"Ở Việt Nam. Chỉ nộp tin có ghi (Vietnam): nhiều tin tiếng Việt khác của Appen yêu cầu sống ở nước ngoài",time:"Theo dự án",payout:"PayPal, Payoneer, ngân hàng",test:"Bài đánh giá",
+  steps:["Tạo hồ sơ CrowdGen","Nộp Transcription Specialist – Vietnamese (Vietnam)","Nộp Lionbridge Vietnamese Transcriber (Vietnam)","Làm bài đánh giá"],
+  tip:"Việc đến theo đợt. Hợp khi bé đã ngủ giấc dài hơn.",
+  links:[["Appen – Transcription VN","https://jobs.lever.co/appen/319fba66-c362-46d7-a67b-948d03e64ee8"],["Lionbridge – Transcriber VN","https://remoteleaf.com/company/lionbridge/vietnamese-transcriber-vietnam/"]]},
+ {id:"preply",ph:"p6",pri:"Dài hạn",short:"Preply/Engoo",name:"Preply / Engoo – gia sư online",
+  pay:"Preply giữ 100% tiền buổi thử, hoa hồng 33% giảm dần còn 18%",req:"Chứng minh trình độ C1+, video giới thiệu",time:"Cần mở nhiều giờ cố định để lên hạng",payout:"Preply: ngân hàng, Wise, PayPal, Payoneer",test:"Hồ sơ + video",
+  steps:["Quay video giới thiệu 1–2 phút","Viết hồ sơ nhắm học viên Việt mất gốc, dạy bằng tiếng Việt","Đặt giá khởi điểm thấp để có đánh giá đầu tiên","Mở khung giờ cố định khi đã có người trông bé"],
+  tip:"Thu nhập trên Preply của một gia sư giảm khoảng 39% từ 2024 sang 2025. Đừng trông vào đây làm nguồn chính.",
+  links:[["Đăng ký dạy Preply","https://help.preply.com/en/articles/4175138-register-to-teach-on-preply"],["Engoo","https://engoo.com/tutors?v=1"]]},
+ {id:"dich",ph:"p6",pri:"Tùy chọn",short:"Dịch thuật",name:"Dịch thuật Anh–Việt: TransPerfect, ProZ, Upwork",
+  pay:"ProZ tự khai 0,05–0,10 USD/từ",req:"Bài dịch thử, NDA, hồ sơ dịch",time:"Thất thường",payout:"Tùy bên",test:"Bài dịch thử",
+  steps:["Tạo hồ sơ ProZ hoặc Upwork, nêu mảng giáo dục và tài chính–kinh doanh","Làm bài dịch thử TransPerfect","Nhận vài việc nhỏ để có đánh giá"],
+  tip:"Hiểu thuật ngữ tài chính là lợi thế khi dịch, mà không cần nhận việc kế toán.",
+  links:[["TransPerfect EN→VI","https://alignlist.com/jobs/transperfect-freelance-english-to-vietnamese-translator-technical-2776018"]]}
+];
+const ST=[["chua","Chưa nộp"],["danop","Đã nộp"],["test","Đang test"],["do","Đã đỗ"],["truot","Trượt / hết hạn"]];
+const KEY="kehoach-apply-v1";
+let S={c:{},s:{},n:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let filt=null;
+const $=id=>document.getElementById(id);
+const stepsHTML=(pre,arr)=>arr.map((t,i)=>`<li><label><input type="checkbox" id="${pre}-${i}" data-k="${pre}-${i}"${S.c[pre+"-"+i]?" checked":""}><span>${t}</span></label></li>`).join("");
+$("s-chung").innerHTML=stepsHTML("chung",CHUNG);
+$("cards").innerHTML=JOBS.map(j=>{const ph=PH.find(p=>p.id===j.ph);return `<article class="card" id="job-${j.id}" data-ph="${j.ph}">
+ <div class="ch"><div><div class="tag">${j.pri} · Nộp: ${ph.n}</div><h3>${j.name}</h3></div>
+ <select id="st-${j.id}" data-job="${j.id}" aria-label="Trạng thái">${ST.map(s=>`<option value="${s[0]}"${(S.s[j.id]||"chua")===s[0]?" selected":""}>${s[1]}</option>`).join("")}</select></div>
+ <div class="grid2"><div>
+  <dl><dt>Thu nhập</dt><dd class="pay">${j.pay}</dd><dt>Yêu cầu</dt><dd>${j.req}</dd><dt>Thời gian</dt><dd>${j.time}</dd><dt>Nhận tiền</dt><dd>${j.payout}</dd><dt>Quy trình</dt><dd>${j.test}</dd></dl>
+  <p class="tip">${j.tip}</p>
+  <div class="links">${j.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div>
+ </div><div>
+  <div class="prog"><span id="pc-${j.id}"></span><span class="bar"><i id="pb-${j.id}"></i></span></div>
+  <ul class="steps">${stepsHTML(j.id,j.steps)}</ul>
+  <label class="small" for="nt-${j.id}">Ghi chú (ngày nộp, kết quả, người liên hệ)</label>
+  <textarea id="nt-${j.id}" data-note="${j.id}"></textarea>
+ </div></div></article>`}).join("");
+JOBS.forEach(j=>{$("nt-"+j.id).value=S.n[j.id]||""});
+const count=(pre,n)=>{let d=0;for(let i=0;i<n;i++)if(S.c[pre+"-"+i])d++;return d};
+const ruler=()=>{$("ruler").innerHTML=PH.map((p,i)=>`<button class="st${filt===p.id?" on":""}" type="button" data-ph="${p.id}" aria-pressed="${filt===p.id}"><span class="dot">${i+1}</span><h3>${p.n}</h3><small>${p.d}</small><span class="chips">${JOBS.filter(j=>j.ph===p.id).map(j=>`<span class="chip ${S.s[j.id]||"chua"}">${j.short}</span>`).join("")}</span></button>`).join("")};
+const render=()=>{
+ let tot=CHUNG.length,done=count("chung",CHUNG.length);
+ $("pc-chung").textContent=`${done}/${CHUNG.length} bước`;$("pb-chung").style.width=done/CHUNG.length*100+"%";
+ JOBS.forEach(j=>{const d=count(j.id,j.steps.length);tot+=j.steps.length;done+=d;$("pc-"+j.id).textContent=`${d}/${j.steps.length} bước`;$("pb-"+j.id).style.width=d/j.steps.length*100+"%";$("job-"+j.id).classList.toggle("hide",!!filt&&j.ph!==filt)});
+ $("tNum").textContent=`${done}/${tot}`;$("tBar").style.width=done/tot*100+"%";
+ const p=PH.find(x=>x.id===filt);$("fLabel").textContent=p?`Đang xem: ${p.n}`:"Đang xem: tất cả";$("listTitle").textContent=p?`Việc nên nộp giai đoạn ${p.n}`:"Kế hoạch cho từng việc";
+ ruler();
+};
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.k){S.c[t.dataset.k]=t.checked;save();render()}else if(t.dataset.job){S.s[t.dataset.job]=t.value;save();render()}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.note){S.n[t.dataset.note]=t.value;save()}});
+$("ruler").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;filt=filt===b.dataset.ph?null:b.dataset.ph;render();$("listTitle").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+$("all").addEventListener("click",()=>{filt=null;render()});
+render();
+}
+</script>
+</body>
+</html>
