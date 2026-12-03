@@ -98,6 +98,7 @@ details summary{cursor:pointer;font-weight:600}
   <button data-tab="mom">💗 Mẹ</button>
   <button data-tab="menu">🍲 Thực đơn</button>
   <button data-tab="alert">🚨 Khi nào đi viện</button>
+  <button data-tab="papers">📋 Thủ tục</button>
   <button data-tab="learn">📚 Kiến thức</button>
   <button data-tab="settings">⚙️ Cài đặt</button>
 </nav>
@@ -314,6 +315,42 @@ details summary{cursor:pointer;font-weight:600}
   </div>
 </section>
 
+<!-- ================= THỦ TỤC ================= -->
+<section id="tab-papers" class="tab">
+  <div class="card">
+    <h2>📋 Thủ tục khi con chào đời</h2>
+    <div id="paperDeadlines"></div>
+    <div class="bar" style="margin:10px 0"><i id="paperBar" style="width:0"></i></div>
+    <p class="muted" id="paperCount"></p>
+  </div>
+  <div id="paperList"></div>
+  <div class="card">
+    <h2>💰 Quyền lợi của bố mẹ (đóng BHXH bắt buộc, con đầu lòng)</h2>
+    <div class="tbl-wrap"><table><tr><th>Khoản</th><th>Ai nhận</th><th>Mức hưởng</th></tr>
+      <tr><td><b>Nghỉ thai sản</b></td><td>Mẹ</td><td><b>6 tháng</b> (tối đa 2 tháng được nghỉ trước sinh), mỗi tháng nhận 100% bình quân tiền lương đóng BHXH của 6 tháng trước khi nghỉ. Điều kiện: đã đóng BHXH đủ 6 tháng trong 12 tháng trước khi sinh. Từ con thứ hai: nghỉ 7 tháng (Luật Dân số 2025, áp dụng từ 1/7/2026)</td></tr>
+      <tr><td><b>Trợ cấp một lần khi sinh</b></td><td>Mẹ (bố nhận nếu mẹ không đủ điều kiện)</td><td><b>5.060.000 đ/con</b>, bằng 2 lần lương cơ sở 2.530.000 đ (từ 1/7/2026)</td></tr>
+      <tr><td><b>Nghỉ khi vợ sinh</b></td><td>Bố</td><td><b>5 ngày làm việc</b> khi vợ sinh thường; <b>7 ngày</b> khi sinh mổ hoặc con sinh dưới 32 tuần; 10 ngày khi sinh đôi; 14 ngày khi sinh đôi phải mổ. Phải <b>bắt đầu nghỉ trong 60 ngày</b> kể từ ngày sinh, được chia làm nhiều lần</td></tr>
+      <tr><td><b>Dưỡng sức sau sinh</b></td><td>Mẹ</td><td>Trong 30 ngày đầu đi làm lại, nếu sức khỏe chưa hồi phục: tối đa 5 ngày (sinh thường) hoặc 7 ngày (sinh mổ), mỗi ngày 30% lương cơ sở, khoảng <b>759.000 đ/ngày</b></td></tr>
+      <tr><td><b>Giảm trừ gia cảnh</b></td><td>Bố hoặc mẹ (chỉ 1 người)</td><td><b>6,2 triệu đ/tháng</b> cho mỗi người phụ thuộc (năm 2026)</td></tr>
+      <tr><td><b>Thẻ BHYT</b></td><td>Bé dưới 6 tuổi</td><td>Nhà nước đóng, bé được cấp thẻ miễn phí</td></tr></table></div>
+    <h3>🧮 Tính nhanh tiền thai sản của mẹ</h3>
+    <div class="grid g2"><div><label>Bình quân tiền lương đóng BHXH 6 tháng trước khi nghỉ (đồng/tháng)</label><input type="number" id="tsLuong" placeholder="VD: 10000000" oninput="calcTS()"></div><div id="tsKQ" class="stat"></div></div>
+    <p class="muted">Con số chỉ để ước tính, chưa tính những trường hợp đặc biệt. Kết quả chính thức do cơ quan BHXH duyệt.</p>
+  </div>
+  <div class="card">
+    <h2>📚 Nguồn tham khảo</h2>
+    <p class="muted">Tổng hợp ngày 03/12/2026 từ các trang tin và trang pháp luật. Mình chưa đọc trực tiếp được văn bản gốc. Quy định thay đổi nhanh, nên trước khi làm hãy kiểm tra trên VNeID, Cổng Dịch vụ công hoặc hỏi cơ quan BHXH.</p>
+    <ul>
+      <li><a href="https://vpcp.dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-hanh-chinh.html?ma_thu_tuc=2.002621">Cổng Dịch vụ công: thủ tục liên thông khai sinh, thường trú, BHYT cho trẻ dưới 6 tuổi</a></li>
+      <li><a href="https://luatvietnam.vn/hanh-chinh/thu-tuc-lien-thong-dang-ky-khai-sinh-cap-can-cuoc-online-cho-tre-duoi-6-tuoi-tu-01-9-2026-570-111995-article.html">LuatVietnam: liên thông khai sinh và cấp căn cước cho trẻ dưới 6 tuổi từ 01/9/2026</a></li>
+      <li><a href="https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/muc-tro-cap-mot-lan-khi-sinh-con-tu-01-7-2026-21087.html">Thư viện Pháp luật: mức trợ cấp một lần khi sinh con từ 01/7/2026</a></li>
+      <li><a href="https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/tu-1-7-2026-chong-duoc-nghi-bao-nhieu-ngay-khi-vo-sinh-con-che-do-thai-san-cua-chong-khi-vo-sinh-con-2026-21547.html">Thư viện Pháp luật: chồng được nghỉ bao nhiêu ngày khi vợ sinh con (2026)</a></li>
+      <li><a href="https://luatvietnam.vn/tin-van-ban-moi/tu-01-7-2026-lao-dong-nu-sinh-con-thu-hai-duoc-nghi-thai-san-7-thang-186-109504-article.html">LuatVietnam: nghỉ thai sản 7 tháng khi sinh con thứ hai</a></li>
+      <li><a href="https://thuvienphapluat.vn/lao-dong-tien-luong/muc-giam-tru-gia-canh-tu-01012026-la-bao-nhieu-49910.html">Thư viện Pháp luật: mức giảm trừ gia cảnh từ 01/01/2026</a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ================= KIẾN THỨC ================= -->
 <section id="tab-learn" class="tab">
   <div class="card"><details open><summary>🧬 Alpha thalassemia của mẹ và em bé</summary>
@@ -475,7 +512,7 @@ details summary{cursor:pointer;font-weight:600}
 /* ===================== DỮ LIỆU ===================== */
 const KEY='so_me_va_be_v1';
 const DEF={baby:{name:'',dob:'',sex:'gai',birthWeight:'',birthLength:'',feed:'me'},
-  mom:{name:'',birthType:'thuong',year:'',height:'',prePregWeight:'',med:'',dueDate:'',issues:['thalassemia','rung_toc','mat_le'],customHabits:[],phones:{},tests:{},prep:{}},
+  mom:{name:'',birthType:'thuong',year:'',height:'',prePregWeight:'',med:'',dueDate:'',issues:['thalassemia','rung_toc','mat_le'],customHabits:[],phones:{},tests:{},prep:{},papers:{}},
   logs:[],growth:[],vaccines:{},momDaily:{},momMetrics:[],moodChecks:[],timer:null,kick:null,kickLogs:[]};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function normalize(d){if(!d)return clone(DEF);const s=Object.assign(clone(DEF),d);s.baby=Object.assign(clone(DEF.baby),d.baby||{});s.mom=Object.assign(clone(DEF.mom),d.mom||{});return s}
@@ -776,6 +813,39 @@ const EYE=[
  ['∞ Vẽ số 8 nằm ngang',30,'Tưởng tượng một số 8 nằm ngang to trên tường, cách khoảng 3 m. Đưa mắt chạy theo nét số 8, 15 giây đổi chiều.'],
  ['🌬️ Nhắm mắt và thở',30,'Nhắm mắt, hít vào 4 giây, thở ra 6 giây. Thả lỏng trán và vùng quanh mắt.']
 ];
+const PAPERS=[
+ ['🤰 Trước khi sinh (làm ngay bây giờ)',[
+  ['a1','Kiểm tra tài khoản VNeID mức 2 của cả bố và mẹ','Mở VNeID và kiểm tra: tài khoản đã định danh <b>mức 2</b>; địa chỉ thường trú đúng; thông tin <b>đã đăng ký kết hôn</b> hiển thị đúng. Thông tin sai thì sửa trước ở Công an xã, vì làm khai sinh online sẽ lấy thông tin từ đây.'],
+  ['a2','Chọn tên và quê quán cho bé','Quê quán của bé theo quê của bố hoặc mẹ, do hai người thỏa thuận. Ghi sẵn họ tên đầy đủ, có dấu, để khi khai không bị sai.'],
+  ['a3','Báo công ty ngày dự kiến nghỉ thai sản','Mẹ được nghỉ trước khi sinh tối đa 2 tháng (tính trong tổng 6 tháng). Bố báo trước với công ty sẽ nghỉ 5–7 ngày khi vợ sinh.'],
+  ['a4','Kiểm tra quá trình đóng BHXH trên VssID','Cả hai mở ứng dụng <b>VssID</b>: mẹ cần đã đóng BHXH đủ <b>6 tháng trong 12 tháng</b> trước khi sinh; bố phải <b>đang đóng BHXH</b> vào thời điểm vợ sinh.']]],
+ ['🏥 Tại bệnh viện (ngày 0–3)',[
+  ['b1','Nhận và kiểm tra kỹ Giấy chứng sinh','Kiểm tra: họ tên mẹ, số định danh của mẹ, ngày giờ sinh, giới tính, cân nặng, nơi sinh. <b>Sai thì đề nghị viện sửa ngay trước khi ra viện.</b> Chụp ảnh thật rõ để nộp online, cất bản gốc cẩn thận.'],
+  ['b2','Giữ Giấy ra viện của mẹ','Giấy ghi rõ sinh thường hay sinh mổ. Bố cần giấy này nếu vợ sinh mổ (để được nghỉ 7 ngày). Mẹ cần nếu sau này hưởng dưỡng sức.'],
+  ['b3','Tiêm cho bé: viêm gan B (trong 24 giờ đầu) và lao (BCG)','Xin phiếu hoặc sổ tiêm chủng. Vào tab 👶 Bé để tích những mũi đã tiêm.'],
+  ['b4','Sàng lọc sơ sinh','Lấy máu gót chân (sau sinh 48–72 giờ), sàng lọc thính lực và tim bẩm sinh. Hỏi viện về gói sàng lọc và chi phí.']]],
+ ['📝 Trong 60 ngày đầu (nên làm ngay tuần đầu)',[
+  ['c1','Làm khai sinh, đăng ký thường trú và thẻ BHYT cho bé (một lần trên VNeID)',`<ol>
+   <li>Mở <b>VNeID</b> (tài khoản mức 2 của bố hoặc mẹ), vào <b>Thủ tục hành chính</b> → <b>Dịch vụ công liên thông khai sinh, khai tử</b>.</li>
+   <li>Chọn <b>"Đăng ký khai sinh – Đăng ký thường trú – Cấp thẻ BHYT cho trẻ dưới 6 tuổi"</b>.</li>
+   <li>Nhập thông tin của bé đúng như trên Giấy chứng sinh: họ tên, ngày giờ sinh, giới tính, nơi sinh, dân tộc, quốc tịch, quê quán.</li>
+   <li>Thông tin bố mẹ hệ thống tự lấy từ Cơ sở dữ liệu dân cư, bạn chỉ cần kiểm tra lại.</li>
+   <li>Chọn nơi thường trú của bé, thường là theo hộ của bố hoặc mẹ. Nếu bố mẹ không phải chủ hộ, <b>chủ hộ cần đồng ý trên VNeID</b> của họ.</li>
+   <li>Đính kèm ảnh chụp hoặc bản quét <b>Giấy chứng sinh</b>.</li>
+   <li><i>Tùy chọn</i>: tích đề nghị <b>cấp căn cước cho bé</b> (áp dụng từ 01/9/2026).</li>
+   <li>Chọn cách nhận kết quả: bản điện tử trên VNeID, và bản giấy nhận tại UBND xã hoặc gửi qua bưu điện. Sau đó bấm Nộp.</li></ol>
+   ⏱️ Thời gian xử lý: khoảng <b>3 ngày làm việc</b>, tối đa 5 ngày nếu phải xác minh. Khai sinh đúng hạn được <b>miễn lệ phí</b>.<br>
+   💻 Cách khác: nộp trên <b>dichvucong.gov.vn</b> (đăng nhập bằng tài khoản VNeID), hoặc nộp trực tiếp ở bộ phận một cửa của <b>UBND xã/phường</b>.<br>
+   ⚠️ Quá 60 ngày mới đăng ký khai sinh có thể bị phạt hành chính.`],
+  ['c2','Nhận Giấy khai sinh, xin thêm 2–3 bản sao trích lục','Bản sao dùng để nộp hồ sơ thai sản cho mẹ và hồ sơ nghỉ của bố. Kiểm tra số định danh cá nhân của bé ghi trên giấy.'],
+  ['c3','Bố nộp hồ sơ nghỉ khi vợ sinh','Nộp cho công ty: bản sao giấy khai sinh, trích lục khai sinh hoặc giấy chứng sinh của con. Nếu vợ sinh mổ hoặc con sinh dưới 32 tuần, nộp kèm giấy tờ chứng minh (ví dụ giấy ra viện của mẹ). <b>Phải bắt đầu nghỉ trong 60 ngày kể từ ngày sinh.</b>'],
+  ['c4','Mẹ nộp hồ sơ thai sản cho công ty','Nộp bản sao giấy khai sinh, trích lục khai sinh hoặc giấy chứng sinh của con. Công ty lập danh sách và nộp cho cơ quan BHXH. Nên nộp càng sớm càng tốt và hỏi kế toán về hạn nộp cụ thể. Theo dõi tiền về tài khoản trên VssID.']]],
+ ['📅 Sau 1–2 tháng',[
+  ['d1','Đăng ký người phụ thuộc (giảm trừ thuế TNCN) cho con','Chỉ bố <b>hoặc</b> mẹ đăng ký. Mức giảm trừ năm 2026 là <b>6,2 triệu đ/tháng</b>. Đăng ký qua công ty hoặc tự làm trên <b>eTax Mobile</b>, dùng số định danh cá nhân của bé.'],
+  ['d2','Cho bé tiêm chủng lúc 2 tháng tuổi','6in1 hoặc 5in1, phế cầu, uống rota. Xem lịch ở tab 👶 Bé.'],
+  ['d3','Mẹ đi khám hậu sản sau 6 tuần','Xét nghiệm Hb và ferritin (xem mục Kế hoạch máu & tóc ở tab 💗 Mẹ).'],
+  ['d4','Hưởng dưỡng sức sau sinh (nếu cần)','Trong 30 ngày đầu đi làm lại, nếu sức khỏe chưa hồi phục thì báo công ty. Mẹ được nghỉ tối đa 5 ngày (sinh thường) hoặc 7 ngày (sinh mổ), mỗi ngày khoảng 759.000 đ.']]]
+];
 const isPreg=()=>!S.baby.dob&&!!S.mom.dueDate;
 const gestDays=()=>S.mom.dueDate?280-daysBetween(todayKey(),S.mom.dueDate):null;
 
@@ -887,6 +957,7 @@ function render(){
  if(curTab==='baby')renderBaby();
  if(curTab==='mom')renderMom();
  if(curTab==='menu')renderMenu();
+ if(curTab==='papers')renderPapers();
  if(curTab==='alert')renderPhones();
  if(curTab==='settings')renderSettings();
 }
@@ -1106,6 +1177,22 @@ function moodEval(m){if(m.q4)return{cls:'bad',short:'Cần hỗ trợ ngay',msg:
  return{cls:'ok',short:'Ổn định',msg:'<div class="alert green">Tâm trạng của bạn đang ổn. Hãy tiếp tục ngủ bù, ra ngoài trời và nhờ người thân hỗ trợ. Kiểm tra lại vào tuần sau nhé 💗</div>'}}
 function addMood(){const m={date:todayKey(),q1:+$('q1').value,q2:+$('q2').value,q3:+$('q3').value,q4:+$('q4').value};
  S.moodChecks=S.moodChecks.filter(x=>x.date!==m.date);S.moodChecks.push(m);persist();$('moodResult').innerHTML=moodEval(m).msg;renderMom()}
+
+/* ===================== THỦ TỤC ===================== */
+function renderPapers(){const P=S.mom.papers=S.mom.papers||{};const all=PAPERS.flatMap(g=>g[1]);const done=all.filter(t=>P[t[0]]).length;
+ $('paperBar').style.width=Math.round(done/all.length*100)+'%';$('paperCount').textContent=`Đã xong ${done}/${all.length} việc`;
+ const tk=todayKey();let dl='';
+ const line=(label,k)=>{const n=daysBetween(tk,k);return`<div class="stat ${n<0?'bad':n<=14?'warn':'ok'}"><small>${label}</small><b style="font-size:18px">${fmtD(k)}</b><small>${n<0?'đã quá hạn '+(-n)+' ngày':'còn '+n+' ngày'}</small></div>`};
+ if(S.baby.dob)dl=`<div class="grid g3">${line('Hạn đăng ký khai sinh',addDays(S.baby.dob,60))}${line('Hạn chót để bố bắt đầu nghỉ',addDays(S.baby.dob,60))}</div>`;
+ else if(S.mom.dueDate)dl=`<div class="alert blue">🤰 Nếu bé sinh đúng ngày dự sinh (${fmtD(S.mom.dueDate)}): hạn khai sinh và hạn chót để bố bắt đầu nghỉ đều là <b>${fmtD(addDays(S.mom.dueDate,60))}</b>. Sau khi nhập ngày sinh thật của bé ở ⚙️ Cài đặt, các ngày này sẽ tự cập nhật.</div>`;
+ $('paperDeadlines').innerHTML=dl;
+ $('paperList').innerHTML=PAPERS.map(([g,items])=>`<div class="card"><h2>${g}</h2>${items.map(([k,t,d])=>`<div class="habit ${P[k]?'done':''}" style="display:block"><label style="display:flex;gap:10px;color:inherit;font-size:15px;margin:0;cursor:pointer"><input type="checkbox" ${P[k]?'checked':''} onchange="S.mom.papers['${k}']=this.checked;save()" style="width:20px;height:20px;flex:0 0 auto"><span><b>${t}</b></span></label>
+  <details style="margin:4px 0 0 30px"><summary class="muted" style="font-weight:400">Cách làm</summary><div style="font-size:14px;margin-top:4px">${d}</div></details></div>`).join('')}</div>`).join('');
+ calcTS()}
+function calcTS(){const el=$('tsKQ');if(!el)return;const l=num($('tsLuong').value);
+ if(!l){el.innerHTML='<small>Nhập mức lương để xem ước tính</small>';return}
+ const ts=l*6,tc=5060000,f=v=>Math.round(v).toLocaleString('vi-VN')+' đ';
+ el.innerHTML=`<small>Tiền thai sản 6 tháng</small><b>${f(ts)}</b><small>cộng trợ cấp một lần ${f(tc)} = <b>${f(ts+tc)}</b></small>`}
 
 /* ===================== THỰC ĐƠN ===================== */
 function renderMenu(){
