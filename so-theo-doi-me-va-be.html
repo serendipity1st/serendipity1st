@@ -97,6 +97,7 @@ details summary{cursor:pointer;font-weight:600}
   <button data-tab="baby">👶 Bé</button>
   <button data-tab="mom">💗 Mẹ</button>
   <button data-tab="menu">🍲 Thực đơn</button>
+  <button data-tab="feed">🍼 Dinh dưỡng bé</button>
   <button data-tab="alert">🚨 Khi nào đi viện</button>
   <button data-tab="papers">📋 Thủ tục</button>
   <button data-tab="learn">📚 Kiến thức</button>
@@ -265,6 +266,111 @@ details summary{cursor:pointer;font-weight:600}
       <li>Muối dưới 5 g/người/ngày, tính cả nước mắm và bột canh. Đường thêm vào dưới 25 g/ngày.</li>
       <li>Ăn cá 2–3 bữa/tuần. Tránh cá kiếm, cá mập, cá thu vua, cá ngừ mắt to vì nhiều thủy ngân.</li>
       <li>Trẻ trong nhà trên 1 tuổi ăn cùng món với người lớn, nhưng nêm nhạt và thái nhỏ.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= DINH DƯỠNG BÉ ================= -->
+<section id="tab-feed" class="tab">
+  <div class="card">
+    <h2>🍼 Bé hôm nay</h2>
+    <div id="feedNow"></div>
+  </div>
+
+  <div class="card">
+    <h2>📏 Lượng sữa mỗi cữ theo tuổi</h2>
+    <p class="muted">Đây là con số tham khảo. Bé bú mẹ tự điều chỉnh lượng bú, nên <b>cứ bú theo nhu cầu</b>, không cần ép bé bú cho đủ số ml.</p>
+    <div class="tbl-wrap"><table id="volTable"><tr><th>Tuổi</th><th>Dạ dày bé</th><th>Mỗi cữ</th><th>Số cữ/ngày</th></tr>
+      <tr data-r="0"><td><b>Ngày 1</b></td><td>Bằng viên bi, quả anh đào</td><td>5–7 ml (khoảng 1 thìa cà phê sữa non)</td><td>8–12 cữ hoặc hơn</td></tr>
+      <tr data-r="1"><td><b>Ngày 3</b></td><td>Bằng quả óc chó</td><td>22–27 ml</td><td>8–12 cữ</td></tr>
+      <tr data-r="2"><td><b>Ngày 7</b></td><td>Bằng quả mơ</td><td>45–60 ml</td><td>8–12 cữ</td></tr>
+      <tr data-r="3"><td><b>1 tháng</b></td><td>Bằng quả trứng gà</td><td>80–150 ml</td><td>8–10 cữ</td></tr>
+      <tr data-r="4"><td><b>2–6 tháng</b></td><td>Lớn dần</td><td>120–180 ml (tham khảo nếu bú bình)</td><td>6–8 cữ</td></tr></table></div>
+  </div>
+
+  <div class="card">
+    <h2>🗓️ Lịch bú mẫu theo giai đoạn</h2>
+    <p class="muted">Không có "thực đơn" cố định cho bé dưới 6 tháng: <b>chỉ bú sữa mẹ hoàn toàn</b> (WHO). Lịch dưới đây giúp bạn hình dung nhịp bú trong ngày. Giai đoạn hiện tại của bé được tô xanh.</p>
+    <div id="feedStages"></div>
+  </div>
+
+  <div class="card">
+    <h2>👀 Đọc tín hiệu của bé</h2>
+    <div class="grid g2">
+      <div class="plan" style="border-color:var(--orange)"><div class="lbl o">Bé đói</div><ul>
+        <li><b>Dấu hiệu sớm</b> (nên cho bú ngay lúc này): cựa quậy, mút tay, chép miệng, quay đầu tìm vú</li>
+        <li><b>Dấu hiệu muộn:</b> khóc. Khi bé đã khóc, hãy dỗ cho bé bình tĩnh rồi mới cho bú</li></ul></div>
+      <div class="plan" style="border-color:var(--green)"><div class="lbl g">Bé đã no</div><ul>
+        <li>Tự nhả vú, quay mặt đi</li><li>Tay thả lỏng, mở ra</li><li>Lim dim ngủ, mặt thư giãn</li></ul></div>
+    </div>
+    <h3>Bé bú đủ khi</h3>
+    <ul><li>Từ ngày thứ 5: có <b>ít nhất 6 tã ướt mỗi ngày</b>, phân chuyển sang màu vàng.</li>
+      <li><b>Lấy lại cân nặng lúc sinh</b> sau 10–14 ngày, sau đó tăng khoảng 150–200 g/tuần.</li>
+      <li>Nghe tiếng bé nuốt khi bú, sau bú vú mẹ mềm hơn.</li></ul>
+  </div>
+
+  <div class="card">
+    <h2>💊 Bổ sung và những điều KHÔNG cho bé dùng</h2>
+    <div class="tbl-wrap"><table><tr><th>Loại</th><th>Khuyến nghị</th></tr>
+      <tr><td><b>Vitamin D3</b></td><td><b>400 IU mỗi ngày</b>, bắt đầu từ những ngày đầu, cho bé bú mẹ hoàn toàn hoặc bú một phần (theo AAP). Hỏi bác sĩ nhi loại và cách nhỏ</td></tr>
+      <tr><td><b>Vitamin K1</b></td><td>Thường được tiêm ngay sau sinh. Hỏi lại viện xem bé đã tiêm chưa và ghi vào sổ</td></tr>
+      <tr><td><b>Sắt</b></td><td><b>Không tự bổ sung.</b> Hỏi bác sĩ ở lần khám 4 tháng. Bé có thể mang gen alpha thalassemia giống mẹ, nên bác sĩ cần xét nghiệm trước khi cho uống sắt</td></tr></table></div>
+    <div class="alert red" style="margin-top:10px"><b>❌ KHÔNG cho bé dưới 6 tháng dùng:</b> nước lọc, nước đường, nước cam, nước cháo, sữa bò, <b>mật ong</b> (kể cả dùng để rơ lưỡi, vì có nguy cơ ngộ độc botulinum), cam thảo, thuốc nam, chè, bột ăn dặm. Sữa mẹ đã có đủ nước cho bé, kể cả khi trời nóng.</div>
+  </div>
+
+  <div class="card">
+    <h2>🥛 Vắt và trữ sữa mẹ (theo CDC)</h2>
+    <div class="tbl-wrap"><table><tr><th>Nơi trữ</th><th>Sữa mới vắt</th><th>Sữa đã rã đông</th></tr>
+      <tr><td>Nhiệt độ phòng (≤ 25°C)</td><td>Tối đa <b>4 giờ</b></td><td>1–2 giờ</td></tr>
+      <tr><td>Ngăn mát (4°C)</td><td>Tối đa <b>4 ngày</b>, để ở phía trong, không để ở cánh tủ</td><td>24 giờ. Không cấp đông lại</td></tr>
+      <tr><td>Ngăn đá (≤ −18°C)</td><td>Tốt nhất dùng trong <b>6 tháng</b>, tối đa 12 tháng</td><td>Không cấp đông lại</td></tr></table></div>
+    <ul><li>Mỗi túi trữ 60–120 ml và ghi ngày vắt. Dùng túi cũ trước.</li>
+      <li>Rã đông trong ngăn mát qua đêm, hoặc ngâm túi sữa vào nước ấm. <b>Không dùng lò vi sóng</b>, không đun sôi.</li>
+      <li>Sữa bé bú dở thì đổ bỏ sau 2 giờ.</li></ul>
+  </div>
+
+  <div class="card">
+    <h2>🤔 Những chuyện thường gặp</h2>
+    <ul>
+      <li><b>Trớ, ọc sữa một ít sau bú:</b> bình thường nếu bé vẫn tăng cân tốt. Vỗ cho bé ợ hơi giữa cữ và sau cữ, rồi bế bé thẳng người 10–15 phút.</li>
+      <li><b>Bé đòi bú liên tục vào buổi tối</b> (bú cụm): rất thường gặp, giúp mẹ về sữa nhiều hơn. Thường xảy ra quanh các mốc tăng trưởng nhanh: <b>ngày 7–10, 3 tuần, 6 tuần, 3 tháng</b>.</li>
+      <li><b>Vàng da sinh lý</b> (ngày 2–7): cho bú nhiều giúp bé đào thải sắc tố vàng. Nếu vàng lan xuống bụng, tay, chân thì <b>đi khám ngay</b>.</li>
+      <li><b>Phân bé bú mẹ</b> vàng, lỏng, có hạt lợn cợn, đi nhiều lần/ngày là bình thường. Sau 6 tuần, bé có thể vài ngày mới đi một lần.</li>
+      <li><b>Nấc:</b> bình thường. Cho bé bú tiếp hoặc bế thẳng lên là hết.</li>
+      <li>⚠️ <b>Đi khám ngay</b> nếu bé nôn vọt, nôn ra dịch xanh, bỏ bú, phân có máu, hoặc sốt từ 38°C trở lên.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🤱 Mẹ cho con bú: kiêng gì, ăn gì?</h2>
+    <p>Hầu hết thức ăn của mẹ <b>không gây hại cho bé</b>. Kiêng khem nhiều chỉ làm mẹ thiếu chất và ít sữa. Chỉ cần lưu ý những nhóm sau:</p>
+    <div class="tbl-wrap"><table><tr><th>Mức độ</th><th>Thực phẩm</th><th>Lý do và cách làm</th></tr>
+      <tr><td><span class="badge bad">Tránh</span></td><td><b>Rượu bia</b>, kể cả cơm rượu, rượu nếp, <b>món nấu với rượu</b> (gà tần rượu, thịt ngâm rượu)</td><td>Cồn đi vào sữa và ảnh hưởng đến giấc ngủ, sự phát triển của bé. An toàn nhất là không uống</td></tr>
+      <tr><td><span class="badge bad">Tránh</span></td><td>Thuốc lá và khói thuốc</td><td>Không ai được hút thuốc trong nhà và gần bé</td></tr>
+      <tr><td><span class="badge bad">Tránh</span></td><td>Cá nhiều thủy ngân: cá kiếm, cá mập, cá thu vua, cá ngừ mắt to, cá kình</td><td>Thủy ngân đi vào sữa. Nên ăn cá ít thủy ngân 2–3 bữa/tuần: cá hồi, cá basa, cá rô, cá chép, cá nục</td></tr>
+      <tr><td><span class="badge bad">Hỏi bác sĩ</span></td><td>Thuốc (kể cả thuốc cảm), thuốc nam, thực phẩm chức năng "lợi sữa", trà thảo mộc</td><td>Nhiều loại đi vào sữa. Thuốc cảm có pseudoephedrine làm giảm sữa</td></tr>
+      <tr><td><span class="badge warn">Hạn chế</span></td><td>Cà phê, trà đặc, trà sữa, nước tăng lực, nước ngọt có cola</td><td>Caffeine tối đa <b>300 mg/ngày</b>, khoảng 1–2 cốc cà phê phin. Nên uống <b>ngay sau</b> khi cho bú. Giảm bớt nếu bé quấy khóc, khó ngủ</td></tr>
+      <tr><td><span class="badge warn">Hạn chế</span></td><td>Bạc hà, lá lốt, mùi tây, xô thơm ăn <b>với lượng lớn</b></td><td>Có thể làm giảm sữa. Dùng làm gia vị với lượng ít thì không sao</td></tr>
+      <tr><td><span class="badge">Chỉ khi bé có biểu hiện</span></td><td><b>Sữa bò</b> và các chế phẩm từ sữa bò</td><td>Chỉ cân nhắc khi bé có dấu hiệu dị ứng đạm sữa bò: <b>phân có máu hoặc nhầy, chàm da, nôn nhiều, quấy khóc dữ dội, chậm tăng cân</b>. Đi khám, rồi mới bỏ sữa bò 2–4 tuần theo hướng dẫn của bác sĩ, có bổ sung canxi cho mẹ</td></tr>
+      <tr><td><span class="badge">Chỉ khi bé có biểu hiện</span></td><td>Đậu, bắp cải, súp lơ, hành tây, đồ cay</td><td>Chưa có bằng chứng rõ là làm bé đầy hơi. Chỉ giảm nếu lần nào mẹ ăn xong bé cũng quấy (ghi vào phần Ghi chú hằng ngày ở tab 💗 Mẹ để theo dõi)</td></tr>
+      <tr><td><span class="badge ok">Ăn thoải mái</span></td><td>Rau xanh, hoa quả (kể cả cam, dứa), tôm, cua, cá, thịt bò, trứng, đồ nếp, hành tỏi, đồ ăn để nguội, nước mát</td><td>Đây là những thứ <b>không cần kiêng</b>. Chỉ cần nấu chín và ăn sạch</td></tr></table></div>
+    <h3>Mỗi ngày mẹ cần</h3>
+    <ul>
+      <li>Ăn thêm khoảng <b>500 kcal</b> so với bình thường: 3 bữa chính và 2–3 bữa phụ. Uống <b>2,5–3 lít nước</b>, mỗi lần cho bú uống 1 cốc.</li>
+      <li>Uống tiếp <b>sắt, canxi, acid folic</b> theo đơn (vì mẹ mang gen thalassemia). Uống sắt cách sữa và canxi 2 giờ.</li>
+      <li>Thực đơn chi tiết từng ngày: xem <b>Thực đơn 30 ngày ở cữ</b> ở tab 🍲 Thực đơn. Dòng của hôm nay được tô xanh. <button class="btn sm" onclick="showTab('menu')">Mở thực đơn</button></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>📚 Nguồn tham khảo</h2>
+    <ul class="muted">
+      <li><a href="https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html">CDC: bảo quản và chuẩn bị sữa mẹ</a></li>
+      <li><a href="https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/maternal-diet.html">CDC: chế độ ăn của mẹ cho con bú</a></li>
+      <li><a href="https://www.nhs.uk/start-for-life/baby/feeding-your-baby/breastfeeding/healthy-diet-when-breastfeeding/food-and-drinks-to-avoid-when-breastfeeding/">NHS: đồ ăn, thức uống nên tránh khi cho con bú</a></li>
+      <li><a href="https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Vitamin-Iron-Supplements.aspx">AAP (HealthyChildren): bổ sung vitamin D và sắt cho trẻ</a></li>
+      <li><a href="https://www.medela.com/en-us/breastfeeding-pumping/articles/power-of-breastmilk/how-much-breast-milk-does-a-baby-need">Medela: lượng sữa bé cần</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/23662739/">PubMed: dung tích dạ dày trẻ sơ sinh</a></li>
     </ul>
   </div>
 </section>
@@ -462,6 +568,8 @@ details summary{cursor:pointer;font-weight:600}
       <div><label>Giới tính</label><select id="bSex"><option value="gai">Bé gái</option><option value="trai">Bé trai</option></select></div>
       <div><label>Cân nặng lúc sinh (kg)</label><input type="number" step="0.01" id="bBW"></div>
       <div><label>Chiều dài lúc sinh (cm)</label><input type="number" step="0.1" id="bBL"></div>
+      <div><label>Giờ sinh</label><input type="time" id="bTime"></div>
+      <div><label>Nơi sinh</label><input id="bPlace" placeholder="VD: Bệnh viện Phụ sản Hà Nội"></div>
       <div><label>Cách nuôi</label><select id="bFeed"><option value="me">Bú mẹ hoàn toàn</option><option value="ket_hop">Bú mẹ + sữa công thức</option><option value="ct">Sữa công thức</option></select></div>
     </div>
   </div>
@@ -846,6 +954,21 @@ const PAPERS=[
   ['d3','Mẹ đi khám hậu sản sau 6 tuần','Xét nghiệm Hb và ferritin (xem mục Kế hoạch máu & tóc ở tab 💗 Mẹ).'],
   ['d4','Hưởng dưỡng sức sau sinh (nếu cần)','Trong 30 ngày đầu đi làm lại, nếu sức khỏe chưa hồi phục thì báo công ty. Mẹ được nghỉ tối đa 5 ngày (sinh thường) hoặc 7 ngày (sinh mổ), mỗi ngày khoảng 759.000 đ.']]]
 ];
+const FEED_STAGES=[
+ {from:0,to:7,name:'Tuần đầu (ngày 1–7): sữa non và mẹ về sữa',
+  tips:['Bú <b>8–12 cữ/ngày hoặc hơn</b>, cách nhau 1,5–3 giờ (tính từ lúc bắt đầu cữ trước)','Mỗi cữ cho bú hết một bên (thường 10–20 phút) rồi mới đổi sang bên kia','<b>Đánh thức bé dậy bú nếu bé ngủ quá 3 giờ</b>, kể cả ban đêm','Da kề da càng nhiều càng tốt. Sữa thường về nhiều vào ngày 3–5, ngực căng là bình thường'],
+  day:[['0h – 2h30 – 5h','Bú đêm, đánh thức bé nếu cần'],['7h','Bú, thay tã, da kề da'],['9h30','Bú'],['12h','Bú, mẹ ăn trưa sau khi cho bú'],['14h – 16h30','Bú, bé ngủ xen giữa'],['19h – 21h – 23h','Bú. Buổi tối bé hay đòi bú liền nhiều cữ']]},
+ {from:7,to:42,name:'Tuần 2–6: bú theo nhu cầu, có các đợt bú cụm',
+  tips:['Bú <b>8–12 cữ/ngày</b>, cách nhau 2–3 giờ','Đợt tăng trưởng nhanh quanh <b>ngày 7–10, 3 tuần, 6 tuần</b>: bé đòi bú nhiều hơn trong 2–3 ngày, rồi tự trở lại bình thường','Khi bé đã lấy lại cân nặng lúc sinh và tăng cân tốt, đêm có thể để bé tự dậy đòi bú','Bắt đầu nhỏ <b>vitamin D3 400 IU</b> mỗi ngày (hỏi bác sĩ nhi)'],
+  day:[['6h','Bú, thay tã'],['8h30','Bú, chơi 15–30 phút rồi ngủ'],['11h','Bú'],['13h30','Bú'],['16h','Bú'],['18h – 20h','Bú cụm buổi tối'],['22h','Bú rồi đi ngủ'],['1h – 4h','Bú đêm 1–2 lần']]},
+ {from:42,to:120,name:'Tháng 2–4: nhịp bú đều hơn',
+  tips:['Bú <b>7–9 cữ/ngày</b>, cách nhau 2,5–3,5 giờ','Đêm bé có thể ngủ một giấc dài 4–5 giờ nếu bé tăng cân tốt','Đợt tăng trưởng nhanh lúc <b>3 tháng</b>. Bé có thể bú lâu hơn hoặc nhanh hơn, đều bình thường','Nếu mẹ đi làm lại: tập cho bé bú bình sữa mẹ đã vắt khoảng 2 tuần trước khi đi làm'],
+  day:[['6h','Bú'],['9h','Bú, chơi, nằm sấp lúc bé thức 5–10 phút'],['12h','Bú'],['15h','Bú'],['18h','Bú'],['21h','Bú rồi đi ngủ'],['1h – 2h','Bú đêm'],['4h – 5h','Bú đêm (có thể có hoặc không)']]},
+ {from:120,to:184,name:'Tháng 4–6: chuẩn bị ăn dặm',
+  tips:['Bú <b>6–8 cữ/ngày</b>, cách nhau 3–4 giờ','<b>Vẫn chỉ bú sữa mẹ đến tròn 6 tháng.</b> Chưa cho bé ăn bột, nước hoa quả','Dấu hiệu bé sẵn sàng ăn dặm: giữ đầu vững, ngồi được khi có người đỡ, hết phản xạ đẩy lưỡi, thích thú nhìn người lớn ăn','Hỏi bác sĩ về việc bổ sung sắt ở lần khám 4 tháng (lưu ý mẹ mang gen thalassemia)'],
+  day:[['6h','Bú'],['9h30','Bú'],['13h','Bú'],['16h30','Bú'],['19h30','Bú rồi đi ngủ'],['23h','Bú'],['3h – 4h','Bú đêm (nếu bé dậy)']]}
+];
+function feedStageIdx(d){return d==null?0:d<7?0:d<42?1:d<120?2:3}
 const isPreg=()=>!S.baby.dob&&!!S.mom.dueDate;
 const gestDays=()=>S.mom.dueDate?280-daysBetween(todayKey(),S.mom.dueDate):null;
 
@@ -952,12 +1075,13 @@ function dayStats(k){const L=S.logs.filter(x=>x.t.slice(0,10)===k);
 /* ===================== RENDER ===================== */
 function render(){
  const ad=babyAgeDays();
- $('hdrSub').textContent=isPreg()?`🤰 Mẹ ${S.mom.name||''} · Thai ${Math.floor(gestDays()/7)} tuần ${gestDays()%7} ngày · còn ${daysBetween(todayKey(),S.mom.dueDate)} ngày đến ngày dự sinh`:S.baby.dob?`${S.baby.name||'Bé'}: ${ageText(ad)} · Mẹ ${S.mom.name||''} sau sinh ${Math.floor((ad||0)/7)} tuần`:'Vào tab ⚙️ Cài đặt để nhập thông tin ban đầu';
+ $('hdrSub').textContent=isPreg()?`🤰 Mẹ ${S.mom.name||''} · Thai ${Math.floor(gestDays()/7)} tuần ${gestDays()%7} ngày · còn ${daysBetween(todayKey(),S.mom.dueDate)} ngày đến ngày dự sinh`:S.baby.dob?`${S.baby.name||'Bé'}: ${ageText(ad)}${S.baby.time&&ad<3?' (sinh lúc '+S.baby.time+')':''} · Mẹ ${S.mom.name||''} sau sinh ${Math.floor((ad||0)/7)} tuần`:'Vào tab ⚙️ Cài đặt để nhập thông tin ban đầu';
  if(curTab==='today')renderToday();
  if(curTab==='baby')renderBaby();
  if(curTab==='mom')renderMom();
  if(curTab==='menu')renderMenu();
  if(curTab==='papers')renderPapers();
+ if(curTab==='feed')renderFeed();
  if(curTab==='alert')renderPhones();
  if(curTab==='settings')renderSettings();
 }
@@ -1178,6 +1302,23 @@ function moodEval(m){if(m.q4)return{cls:'bad',short:'Cần hỗ trợ ngay',msg:
 function addMood(){const m={date:todayKey(),q1:+$('q1').value,q2:+$('q2').value,q3:+$('q3').value,q4:+$('q4').value};
  S.moodChecks=S.moodChecks.filter(x=>x.date!==m.date);S.moodChecks.push(m);persist();$('moodResult').innerHTML=moodEval(m).msg;renderMom()}
 
+/* ===================== DINH DƯỠNG BÉ ===================== */
+function renderFeed(){const d=babyAgeDays(),idx=feedStageIdx(d);
+ let now;
+ if(d==null||d<0)now='<div class="alert blue">Nhập ngày sinh của bé ở ⚙️ Cài đặt để xem gợi ý theo tuổi.</div>';
+ else{const v=d<1?'5–7 ml (sữa non)':d<3?'tăng dần từ 5–7 lên 22–27 ml':d<5?'22–27 ml':d<14?'45–60 ml':d<60?'80–150 ml':'120–180 ml';
+  const s=dayStats(todayKey());
+  now=`<div class="grid g3"><div class="stat"><small>Tuổi</small><b style="font-size:18px">Ngày thứ ${d+1}</b><small>${ageText(d)}</small></div>
+   <div class="stat"><small>Mỗi cữ khoảng</small><b style="font-size:18px">${v}</b><small>bú theo nhu cầu</small></div>
+   <div class="stat ${s.feeds>=8?'ok':'warn'}"><small>Hôm nay đã bú</small><b>${s.feeds} cữ</b><small>mục tiêu 8–12 cữ</small></div></div>
+   <p style="margin-bottom:0">👉 ${FEED_STAGES[idx].tips[0]}. ${d<7?'Trong tuần đầu, không để bé ngủ quá 3 giờ mà không bú.':''}</p>`}
+ $('feedNow').innerHTML=now;
+ const r=d==null?-1:d<1?0:d<2?0:d<5?1:d<14?2:d<60?3:4;
+ document.querySelectorAll('#volTable tr[data-r]').forEach(tr=>tr.style.background=+tr.dataset.r===r?'var(--green-l)':'');
+ $('feedStages').innerHTML=FEED_STAGES.map((st,i)=>`<div class="stage ${i===idx&&d!=null?'now':''}"><b>${st.name}</b>${i===idx&&d!=null?' <span class="badge ok">Giai đoạn hiện tại</span>':''}
+  <ul>${st.tips.map(t=>'<li>'+t+'</li>').join('')}</ul>
+  <details><summary class="muted" style="font-weight:400">Xem một ngày mẫu</summary><table style="margin-top:6px"><tr><th>Giờ</th><th>Hoạt động</th></tr>${st.day.map(x=>`<tr><td style="white-space:nowrap"><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table></details></div>`).join('')}
+
 /* ===================== THỦ TỤC ===================== */
 function renderPapers(){const P=S.mom.papers=S.mom.papers||{};const all=PAPERS.flatMap(g=>g[1]);const done=all.filter(t=>P[t[0]]).length;
  $('paperBar').style.width=Math.round(done/all.length*100)+'%';$('paperCount').textContent=`Đã xong ${done}/${all.length} việc`;
@@ -1217,9 +1358,9 @@ function renderMenu(){
 
 /* ===================== CÀI ĐẶT ===================== */
 function renderSettings(){if(window._sync)setSync(window._sync);const b=S.baby,m=S.mom;
- $('bName').value=b.name;$('bDob').value=b.dob;$('bSex').value=b.sex;$('bBW').value=b.birthWeight;$('bBL').value=b.birthLength;$('bFeed').value=b.feed||'me';
+ $('bName').value=b.name;$('bDob').value=b.dob;$('bSex').value=b.sex;$('bBW').value=b.birthWeight;$('bBL').value=b.birthLength;$('bFeed').value=b.feed||'me';$('bTime').value=b.time||'';$('bPlace').value=b.place||'';
  $('mName').value=m.name;$('mBirth').value=m.birthType;$('mYear').value=m.year;$('mH').value=m.height;$('mPre').value=m.prePregWeight;$('mMed').value=m.med;$('mDue').value=m.dueDate||''}
-function saveProfile(){Object.assign(S.baby,{name:$('bName').value.trim(),dob:$('bDob').value,sex:$('bSex').value,birthWeight:$('bBW').value,birthLength:$('bBL').value,feed:$('bFeed').value});
+function saveProfile(){Object.assign(S.baby,{name:$('bName').value.trim(),dob:$('bDob').value,sex:$('bSex').value,birthWeight:$('bBW').value,birthLength:$('bBL').value,feed:$('bFeed').value,time:$('bTime').value,place:$('bPlace').value.trim()});
  Object.assign(S.mom,{name:$('mName').value.trim(),birthType:$('mBirth').value,year:$('mYear').value,height:$('mH').value,prePregWeight:$('mPre').value,med:$('mMed').value.trim(),dueDate:$('mDue').value});
  if(S.mom.birthType==='mo'&&!S.mom.issues.includes('vet_mo')&&babyAgeDays()!=null&&babyAgeDays()<84)S.mom.issues.push('vet_mo');
  save();toast('Đã lưu thông tin ✓')}
